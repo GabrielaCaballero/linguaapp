@@ -2,9 +2,9 @@
 
 // All writes to the DB go through these small, named functions.
 import type { BaseLang, Item, TargetLang } from "@/content/schema";
-import type { Anchor, Confidence, Course, Goal, GradeSource, Mode, PlacementResult, Settings, Verdict } from "./model";
+import type { Anchor, CardV2, Confidence, Course, Goal, GradeSource, Mode, PlacementResult, Settings, Verdict } from "./model";
 import { getDB, update, logEvent } from "./store";
-import { newCard, ratingFor, schedule, seededCard } from "./scheduler";
+import { isWriting, newCard, ratingFor, schedule, scheduleWrite, seededCard } from "./scheduler";
 import { itemById } from "./content";
 import { DAY } from "./dates";
 import { retentionFor } from "./goals";
@@ -139,7 +139,19 @@ export function recordAnswer(a: AnswerInput): { before: number; after: number } 
     const rating = a.hinted && r0 > 2 ? 2 : r0;
     const retention = db.profile.courses[a.item.lang]?.goal?.retention ?? 0.9;
     const gap = prev.last_review ? (now - prev.last_review) / DAY : undefined;
-    const next = a.reschedule ? schedule(prev, rating, now, retention) : prev;
+    let next = prev;
+    if (a.reschedule) {
+      if (isWriting(a.mode)) {
+        // A typed answer trains the writing memory. Understanding is only refreshed when it's
+        // due (or never rated) — a typing slip doesn't reset what you already understand.
+        const write = scheduleWrite(prev, rating, now, retention);
+        next = prev.state === 0 || (rating > 1 && prev.due <= now) ? { ...schedule(prev, rating, now, retention), write } : { ...prev, write };
+      } else {
+        next = schedule(prev, rating, now, retention);
+        // Built it right after typed misses: typing comes back next time.
+        if (a.mode === "tiles" && rating > 1 && (prev.write?.misses ?? 0) >= 2) next = { ...next, write: { ...prev.write!, misses: 1 } };
+      }
+    }
     before = prev.state === 0 ? 0 : prev.stability;
     after = next.stability;
     return {
@@ -172,6 +184,18 @@ export function regrade(item: Item, prevCard: ReturnType<typeof newCard> | undef
     const events = [...db.events];
     if (answerText && source === "override") events.push({ t: now, type: "alt_candidate", itemId: item.id, text: answerText });
     return { ...db, cards: { ...db.cards, [item.id]: next }, reviews, events };
+  });
+}
+
+/** "Let it rest": a sentence missed again and again comes back in a week (owner, 2026-12-07). */
+export function restItem(itemId: string, days = 7) {
+  const now = Date.now();
+  update((db) => {
+    const c = db.cards[itemId];
+    if (!c) return db;
+    const until = now + days * DAY;
+    const next: CardV2 = { ...c, due: Math.max(c.due, until), ...(c.write ? { write: { ...c.write, due: Math.max(c.write.due, until), misses: 0 } } : {}) };
+    return { ...db, cards: { ...db.cards, [itemId]: next }, events: [...db.events, { t: now, type: "rest" as const, itemId, days }] };
   });
 }
 

@@ -4,6 +4,13 @@ Written 2026-11-21 for the next session. Newest first; move items to decisions.m
 
 ## To do
 
+- **Isolate the specific mistake and practise it** (brainstorm 2026-12-06, owner agreed on the
+  order): (B) the checker names the cause per word — spelling/accent, verb ending, article/gender,
+  word order, wrong/missing word — and logs it with the grammar rule; (C) a retry uses another
+  sentence with the same rule (sibling items by grammar id, or drills generated from the
+  conjugation tables with known words), still logging which rule was tested; (E) "Your weak
+  spots" on Me with "practise just this".
+
 - **Catch-up review for learners already past the reworked units** (owner, 2026-11-28). Learners
   past German u12 never get the new u01–u12 items (new verbs, the 29 conjugation tables, split
   patterns), because new items only come from the current unit on. Add a "catch up" (e.g. a

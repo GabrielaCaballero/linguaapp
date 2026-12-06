@@ -13,7 +13,8 @@ import { lessonHref } from "@/lib/nav";
 import { previousPath } from "@/lib/navstack";
 import { clearLessonDraft, loadLessonDraft, saveLessonDraft } from "@/lib/lessonDraft";
 import { track } from "@/lib/metrics";
-import { endSession, introduce, recordAnswer, regrade, sessionStart } from "@/lib/actions";
+import { endSession, introduce, recordAnswer, regrade, restItem, sessionStart } from "@/lib/actions";
+import { isTiresome } from "@/lib/scheduler";
 import { hasVoice, voicesReady } from "@/lib/speech";
 import { loadRecorded } from "@/lib/recorded";
 import { feel } from "@/lib/feel";
@@ -553,6 +554,11 @@ function Player({ kind, unit, canListen: deviceCanListen, t }: { kind: SessionKi
           choice={fb.choice}
           mode={mode ?? undefined}
           copied={fb.copied}
+          onRest={!speed && isTiresome(getDB().cards[item.id]) ? () => {
+            restItem(item.id);
+            // and no more retries of it in this lesson
+            setTasks((ts) => ts.filter((x, k) => k <= idx || x.itemId !== item.id));
+          } : undefined}
         />
       )}
 

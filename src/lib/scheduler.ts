@@ -85,6 +85,30 @@ export function schedule(c: CardV2, rating: Rating, now: number, retention = 0.9
   return next;
 }
 
+/** Exercises that ask the learner to write the answer (their own memory, `card.write`). */
+export const isWriting = (mode: string) => mode === "recall" || mode === "table";
+
+/** Schedule the writing memory of a card (a fresh one on the first typed answer). */
+export function scheduleWrite(c: CardV2, rating: Rating, now: number, retention = 0.9): NonNullable<CardV2["write"]> {
+  const base = c.write ?? fromCard(createEmptyCard(new Date(now)), c);
+  const n = schedule({ ...c, ...base, write: undefined }, rating, now, retention);
+  const { due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review } = n;
+  return { due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review, misses: rating === 1 ? (c.write?.misses ?? 0) + 1 : 0 };
+}
+
+/** Due when either memory is due (understanding, or writing once it exists). */
+export function isDue(c: CardV2, now: number): boolean {
+  return c.due <= now || (!!c.write && c.write.due <= now);
+}
+export function nextDue(c: CardV2): number {
+  return c.write ? Math.min(c.due, c.write.due) : c.due;
+}
+
+/** Missed so often it's tiring: offer to let it rest (owner, 2026-12-07). */
+export function isTiresome(c: CardV2 | undefined): boolean {
+  return !!c && (c.lapses >= 4 || (c.write?.lapses ?? 0) >= 4 || (c.write?.misses ?? 0) >= 3);
+}
+
 /** How long a missed item rests before it comes back. */
 export const MISS_GAP = 2 * DAY;
 

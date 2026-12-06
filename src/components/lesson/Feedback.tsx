@@ -39,6 +39,7 @@ export function Feedback({
   choice,
   mode,
   copied,
+  onRest,
 }: {
   t: Dict;
   item: Item;
@@ -64,6 +65,8 @@ export function Feedback({
   mode?: string;
   /** The learner said "I don't know" and typed the answer shown: say so kindly, not "Not quite". */
   copied?: boolean;
+  /** A sentence missed again and again: offer to let it rest a week (owner, 2026-12-07). */
+  onRest?: () => void;
 }) {
   const btn = useRef<HTMLButtonElement>(null);
   const [more, setMore] = useState(false);
@@ -220,7 +223,21 @@ export function Feedback({
           {t.continue}
         </button>
       </div>
+      {onRest && v !== "correct" && <RestOffer t={t} onRest={onRest} />}
       <ReportProblem t={t} item={item} base={base} verdict={v} text={text} mode={mode} />
+    </div>
+  );
+}
+
+function RestOffer({ t, onRest }: { t: Dict; onRest: () => void }) {
+  const [done, setDone] = useState(false);
+  if (done) return <div className="caption report-sent" role="status">{t.restDone}</div>;
+  return (
+    <div className="card-soft label rest-offer">
+      <span className="grow">{t.restAsk}</span>
+      <button type="button" className="btn btn-secondary btn-sm" onClick={() => { onRest(); setDone(true); }}>
+        {t.restYes}
+      </button>
     </div>
   );
 }

@@ -5,7 +5,7 @@
 import type { Item, TargetLang } from "@/content/schema";
 import type { CardV2, DB, Mode, ReviewLog } from "./model";
 import { DAY, startOfDay } from "./dates";
-import { retrievability } from "./scheduler";
+import { isDue, nextDue, retrievability } from "./scheduler";
 
 /** intro = the "learn" card; try = one easy exercise on it straight after; followup = the spaced check. */
 export type Role = "review" | "intro" | "try" | "followup" | "requeue" | "practice" | "speed";
@@ -92,7 +92,7 @@ export function buildSession(i: BuildInput): Built {
   // 1. due reviews, oldest-overdue first, capped per chunk and per day
   const reviewedToday = new Set(i.reviews.filter((r) => r.lang === i.lang && r.t >= today && r.mode !== "guess").map((r) => r.id)).size;
   const dailyLeft = Math.max(0, MAX_REVIEWS_PER_DAY - reviewedToday);
-  const due = langCards.filter((c) => c.due <= i.now && c.state !== 0).sort((a, b) => a.due - b.due);
+  const due = langCards.filter((c) => isDue(c, i.now) && c.state !== 0).sort((a, b) => nextDue(a) - nextDue(b));
   // never-rated cards (introduced but the follow-up never happened) count as due too
   const unrated = langCards.filter((c) => c.state === 0).sort((a, b) => a.introducedAt - b.introducedAt);
   const reviewCap = i.kind === "new" ? 0 : Math.min(MAX_REVIEWS_PER_CHUNK, dailyLeft);
@@ -226,6 +226,8 @@ export interface ModeCtx {
   role: Role;
   /** For a follow-up: did the "try" right after learning go well (this session)? */
   tryOk?: boolean;
+  /** Clock for "is it due" (tests); defaults to now. */
+  now?: number;
 }
 
 /**
@@ -263,6 +265,16 @@ export function chooseMode(item: Item, card: CardV2 | undefined, ctx: ModeCtx): 
   let level = card && card.state !== 0 ? (typing ? (s >= 1 ? 2 : s > 0 ? 1 : 0) : s >= 3 ? 2 : s >= 1 ? 1 : 0) : 0;
   if (ctx.role === "followup") level = typing ? (ctx.tryOk ? 2 : 1) : 0;
   if (ctx.role === "requeue") level = Math.max(0, level - 1);
+  // Two memories (owner, 2026-12-07): a review asks for what is due — writing when the writing
+  // memory is due, understanding (pick, listen, build) when only that is due. After two typed
+  // misses in a row, build it with tiles first; typing comes back once that goes right.
+  const w = card?.write;
+  if (w && ctx.role === "review") {
+    const now = ctx.now ?? Date.now();
+    if (w.due <= now) level = 2;
+    else if (card!.due <= now) level = Math.min(level, 1);
+  }
+  if ((w?.misses ?? 0) >= 2) level = Math.min(level, 1);
   level = Math.max(0, Math.min(2, level + ctx.shift));
   if (ctx.role === "try") level = 0; // right after the learn card: always the easy step
   const reps = card?.reps ?? 0;

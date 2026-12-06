@@ -440,3 +440,18 @@ Format: date · who · decision · why
   a miss for the schedule, so the word comes back soon).
 - The "sure / guessing" question is gone (owner): the schedule uses right/wrong and timing.
 - Me: language chips wrap; no screen scrolls sideways.
+
+## 2026-12-07 · Audio once; understanding and writing remembered separately; rest a sentence
+
+- Double audio: an interrupted recording (play() aborted by the next sound) was treated as "no
+  recording" and the phone's voice said it too. Now only the latest request sounds, and an
+  interrupted recording never falls back to the phone's voice.
+- Owner: the same sentences came back again and again after typing mistakes, although she
+  understands them. Each card now has a second FSRS memory, `write`, for typed recall and tables.
+  A typed miss trains only `write` (understanding isn't reset); a review asks for whichever is
+  due; typing it right also refreshes understanding when due.
+- After two typed misses in a row the sentence is built with tiles first; a right build brings
+  typing back. A sentence missed again and again (≥ 4 lapses or 3 typed misses in a row) gets
+  "Let it rest a week?" under the correction.
+- Next (brainstorm with owner): isolate the specific mistake (spelling, ending, article, word
+  order, wrong word), retry with another sentence of the same rule, and a "your weak spots" view.
