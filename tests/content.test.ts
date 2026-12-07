@@ -9,6 +9,10 @@ import { fixtureCourses } from "./fixtures/mini-course";
 const real = (contentModule as unknown as { courses?: Partial<Record<TargetLang, CoursePack>> }).courses;
 
 const FORBIDDEN = /lavello|zurig|zürich|zurich|gabriela|\bgabi\b|\bcomune\b|cittadinanza|citizenship|\bfide\b|dante alighieri society|plida/i;
+// Reviewed exceptions: generic content that trips the blocklist without being the owner's story.
+// it/u33 "dlg-lettera-comune": a C2 dialogue about a tax letter from the town hall, not citizenship
+// paperwork. Comune is the everyday Italian word for it; the owner chose to keep it (2026-12-07).
+const FORBIDDEN_OK = new Set(["it-u33-dlg-lettera-comune"]);
 // The engine fixture keeps the original five bands; the real course packs add B2 (decisions.md
 // 2026-11-13) and C1 (2026-11-22). The placement test tops out at C1: C2 learners pick "I know my level".
 const FIXTURE_BANDS = ["A0", "A1.1", "A1.2", "A2", "B1"] as const;
@@ -72,7 +76,7 @@ function validate(pack: CoursePack, opts: { strictPlacement: boolean; bands?: re
       if (i.difficulty !== undefined && (i.difficulty < -3 || i.difficulty > 2)) p.push(`${w}: difficulty out of −3…+2`);
       for (const n of [i.note?.es, i.note?.en]) if (n && n.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«"])/).filter(Boolean).length > 3) p.push(`${w}: note ≤2 sentences`);
       const text = JSON.stringify(i);
-      if (FORBIDDEN.test(text)) p.push(`${w}: owner-specific string (${text.match(FORBIDDEN)?.[0]})`);
+      if (FORBIDDEN.test(text) && !FORBIDDEN_OK.has(i.id)) p.push(`${w}: owner-specific string (${text.match(FORBIDDEN)?.[0]})`);
     }
   }
   // placement
