@@ -171,15 +171,20 @@ export function voicesReady(timeout = 1200): Promise<void> {
  * Say `text`: the course's recording when there is one (a natural voice on every device), else the
  * phone's own voice. Never throws.
  */
+let speakSeq = 0;
+
 export function speak(text: string, lang: TargetLang, slow = false) {
+  // Only the latest request may make a sound: an older one finishing late stays silent.
+  const mine = ++speakSeq;
+  const isCurrent = () => mine === speakSeq;
   try {
     if (canSpeak() && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel();
   } catch {
     /* ignore */
   }
   stopRecorded();
-  void playRecorded(text, lang, slow ? slowRate() : 1).then((played) => {
-    if (!played) speakWithVoice(text, lang, slow);
+  void playRecorded(text, lang, slow ? slowRate() : 1, isCurrent).then((r) => {
+    if (r === "missing" && isCurrent()) speakWithVoice(text, lang, slow);
   });
 }
 

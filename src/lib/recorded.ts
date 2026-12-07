@@ -75,13 +75,19 @@ async function clip(url: string): Promise<Blob | null> {
 }
 
 /** Play the recording of `text` if there is one. Resolves false when there isn't (or it failed). */
-export async function playRecorded(text: string, lang: TargetLang, rate = 1): Promise<boolean> {
+/**
+ * Play the course's recording of `text`. "played": it's playing. "missing": no recording (the
+ * caller may use the phone's voice). "interrupted": another sound took over meanwhile — the caller
+ * must NOT fall back to the phone's voice, or the learner hears it twice (owner, 2026-12-06).
+ */
+export async function playRecorded(text: string, lang: TargetLang, rate = 1, isCurrent: () => boolean = () => true): Promise<"played" | "missing" | "interrupted"> {
   try {
     const have = await loadRecorded(lang);
     const key = audioKey(text);
-    if (!have.has(key)) return false;
+    if (!have.has(key)) return "missing";
     const blob = await clip(`/audio/${lang}/${key}.mp3`);
-    if (!blob) return false;
+    if (!isCurrent()) return "interrupted";
+    if (!blob) return "missing";
     const a = audioEl();
     a.pause();
     if (lastUrl) URL.revokeObjectURL(lastUrl);
@@ -92,9 +98,11 @@ export async function playRecorded(text: string, lang: TargetLang, rate = 1): Pr
     (a as HTMLAudioElement & { preservesPitch?: boolean; webkitPreservesPitch?: boolean }).preservesPitch = true;
     (a as HTMLAudioElement & { webkitPreservesPitch?: boolean }).webkitPreservesPitch = true;
     await a.play();
-    return true;
-  } catch {
-    return false;
+    return "played";
+  } catch (e) {
+    // A play() cut short by the next sound (AbortError) isn't a missing recording.
+    if (!isCurrent() || (e instanceof DOMException && e.name === "AbortError")) return "interrupted";
+    return "missing";
   }
 }
 

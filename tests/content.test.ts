@@ -8,10 +8,15 @@ import { fixtureCourses } from "./fixtures/mini-course";
 
 const real = (contentModule as unknown as { courses?: Partial<Record<TargetLang, CoursePack>> }).courses;
 
-const FORBIDDEN = /lavello|zurig|zürich|zurich|gabriela|\bgabi\b|comune|cittadinanza|citizenship|\bfide\b|dante alighieri society|plida/i;
-// The engine fixture keeps the original five bands; the real course packs add B2 (decisions.md 2026-11-13).
+const FORBIDDEN = /lavello|zurig|zürich|zurich|gabriela|\bgabi\b|\bcomune\b|cittadinanza|citizenship|\bfide\b|dante alighieri society|plida/i;
+// Reviewed exceptions: generic content that trips the blocklist without being the owner's story.
+// it/u33 "dlg-lettera-comune": a C2 dialogue about a tax letter from the town hall, not citizenship
+// paperwork. Comune is the everyday Italian word for it; the owner chose to keep it (2026-12-07).
+const FORBIDDEN_OK = new Set(["it-u33-dlg-lettera-comune"]);
+// The engine fixture keeps the original five bands; the real course packs add B2 (decisions.md
+// 2026-11-13) and C1 (2026-11-22). The placement test tops out at C1: C2 learners pick "I know my level".
 const FIXTURE_BANDS = ["A0", "A1.1", "A1.2", "A2", "B1"] as const;
-const BANDS = [...FIXTURE_BANDS, "B2"] as const;
+const BANDS = [...FIXTURE_BANDS, "B2", "C1"] as const;
 
 function mcqOk(m: Mcq | undefined, where: string, problems: string[]) {
   if (!m) return;
@@ -71,7 +76,7 @@ function validate(pack: CoursePack, opts: { strictPlacement: boolean; bands?: re
       if (i.difficulty !== undefined && (i.difficulty < -3 || i.difficulty > 2)) p.push(`${w}: difficulty out of −3…+2`);
       for (const n of [i.note?.es, i.note?.en]) if (n && n.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«"])/).filter(Boolean).length > 3) p.push(`${w}: note ≤2 sentences`);
       const text = JSON.stringify(i);
-      if (FORBIDDEN.test(text)) p.push(`${w}: owner-specific string (${text.match(FORBIDDEN)?.[0]})`);
+      if (FORBIDDEN.test(text) && !FORBIDDEN_OK.has(i.id)) p.push(`${w}: owner-specific string (${text.match(FORBIDDEN)?.[0]})`);
     }
   }
   // placement
@@ -88,7 +93,7 @@ function validate(pack: CoursePack, opts: { strictPlacement: boolean; bands?: re
     if (pIds.has(x.id) || ids.has(x.id)) p.push(`${w}: duplicate / shared with unit item`);
     pIds.add(x.id);
     if (x.lang !== lang) p.push(`${w}: lang`);
-    if (typeof x.b !== "number" || x.b < -4 || x.b > 3) p.push(`${w}: b out of range`);
+    if (typeof x.b !== "number" || x.b < -4 || x.b > 4) p.push(`${w}: b out of range`);
     if ((x.kind === "mcq" || x.kind === "listen" || x.kind === "cloze") && !x.mcq) p.push(`${w}: ${x.kind} needs mcq`);
     if (x.kind === "type" && !x.answer) p.push(`${w}: type needs answer`);
     if (x.kind === "listen" && !x.spoken) p.push(`${w}: listen needs spoken`);
@@ -104,7 +109,8 @@ function validate(pack: CoursePack, opts: { strictPlacement: boolean; bands?: re
 }
 
 describe("fixture course packs", () => {
-  for (const pack of Object.values(fixtureCourses)) {
+  // en/fr/pt fixtures are empty placeholders (the engine tests only use it/de).
+  for (const pack of Object.values(fixtureCourses).filter((x) => x.units.length > 0)) {
     it(`${pack.lang} fixture is valid`, () => expect(validate(pack, { strictPlacement: true, bands: FIXTURE_BANDS })).toEqual([]));
   }
 });

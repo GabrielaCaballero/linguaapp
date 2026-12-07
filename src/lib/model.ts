@@ -113,7 +113,15 @@ export interface CardV2 {
   introducedAt: number;
   /** Seeded by placement as "probably known". */
   seeded?: boolean;
+  /**
+   * Writing it (typed recall, tables) has its own memory (owner, 2026-12-07): failing to type a
+   * sentence you understand no longer resets the whole item, so it stops coming back everywhere.
+   * The fields above are understanding (pick, listen, build). `misses`: typed misses in a row.
+   */
+  write?: FsrsState & { misses?: number };
 }
+
+export type FsrsState = Pick<CardV2, "due" | "stability" | "difficulty" | "elapsed_days" | "scheduled_days" | "learning_steps" | "reps" | "lapses" | "state" | "last_review">;
 
 export type Verdict = "correct" | "almost" | "wrong";
 export type Confidence = "sure" | "think" | "guess";
@@ -169,7 +177,8 @@ export type AppEvent =
   | { t: number; type: "goal_set"; lang: TargetLang; kind: GoalKind; minutes: number }
   | { t: number; type: "placement_done"; lang: TargetLang; cefr: Cefr; items: number }
   | { t: number; type: "checkin_choice"; lang: TargetLang; choice: string }
-  | { t: number; type: "alt_candidate"; itemId: string; text: string };
+  | { t: number; type: "alt_candidate"; itemId: string; text: string }
+  | { t: number; type: "rest"; itemId: string; days: number };
 
 export const MAX_REVIEWS = 20_000;
 export const MAX_EVENTS = 10_000;

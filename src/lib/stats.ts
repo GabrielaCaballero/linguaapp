@@ -2,6 +2,7 @@
 import type { TargetLang, Unit } from "@/content/schema";
 import { TARGET_LANGS } from "@/content/schema";
 import type { DB } from "./model";
+import { isDue } from "./scheduler";
 import { DAY, startOfDay, startOfWeek } from "./dates";
 import { dailyMinutes, projectedDate, nextLevel } from "./goals";
 import { itemsFor, units, visible, itemById } from "./content";
@@ -144,7 +145,7 @@ export function sleepReady(db: DB, lang: TargetLang, now: number): number {
 }
 
 export function dueCount(db: DB, lang: TargetLang, at: number): number {
-  return Object.values(db.cards).filter((c) => c.lang === lang && c.due <= at && itemById(db, c.id)).length;
+  return Object.values(db.cards).filter((c) => c.lang === lang && isDue(c, at) && itemById(db, c.id)).length;
 }
 
 export function calibration(db: DB, lang?: TargetLang) {
