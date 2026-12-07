@@ -150,10 +150,11 @@ describe("placement → units with the real content", () => {
     it(`${lang}: an A1.1 learner starts at unit 2 or 3`, () => {
       expect([2, 3]).toContain(startUnit(us, -1.6, 0.5).index);
     });
-    it(`${lang}: every unit is reachable by some θ`, () => {
+    it(`${lang}: every unit up to C1 is reachable by some θ`, () => {
       const reached = new Set<number>();
       for (let th = -4; th <= 4; th += 0.05) reached.add(startUnit(us, th, 0.45).index); // grid reaches 4 since B2
-      for (const u of us) expect(reached.has(u.index)).toBe(true);
+      // The test tops out at C1; C2 units start from "I know my level" (decisions.md 2026-11-23).
+      for (const u of us.filter((x) => x.cefr !== "C2")) expect(reached.has(u.index)).toBe(true);
     });
   }
 });

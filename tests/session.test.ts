@@ -88,7 +88,9 @@ describe("session builder", () => {
 
   it("interleaves item types", () => {
     const b = buildSession(input());
-    const types = b.tasks.map((t) => items.find((x) => x.id === t.itemId)!.type);
+    // "Learn a bit, try it": an intro and its try are the same item, so compare item to item.
+    const ids = b.tasks.map((t) => t.itemId).filter((id, k, a) => k === 0 || id !== a[k - 1]);
+    const types = ids.map((id) => items.find((x) => x.id === id)!.type);
     let same = 0;
     for (let k = 1; k < types.length; k++) if (types[k] === types[k - 1]) same++;
     expect(same).toBeLessThan(types.length / 2);
