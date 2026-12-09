@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { courses } from "@/content";
 import type { GrammarPoint, Item, TargetLang } from "@/content/schema";
 
-const SCOPE: { lang: TargetLang; upTo: number }[] = [{ lang: "de", upTo: 12 }];
+const SCOPE: { lang: TargetLang; upTo: number }[] = [{ lang: "de", upTo: 12 }, { lang: "es", upTo: 6 }];
 
 const words = (s: string) =>
   s

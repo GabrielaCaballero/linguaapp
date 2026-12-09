@@ -5,8 +5,9 @@ import { course as de } from "./de/index";
 import { course as en } from "./en/index";
 import { course as fr } from "./fr/index";
 import { course as pt } from "./pt/index";
+import { course as es } from "./es/index";
 
-export const courses: Record<TargetLang, CoursePack> = { it, de, en, fr, pt };
+export const courses: Record<TargetLang, CoursePack> = { it, de, en, fr, pt, es };
 
 export type * from "./schema";
 export { TARGET_LANGS } from "./schema";

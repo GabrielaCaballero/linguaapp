@@ -13,6 +13,8 @@ const DE_ART: Record<string, string> = { m: "der", f: "die", n: "das" };
 // "les" too: plural-only nouns (les grands-parents, les vacances).
 const FR_ART: Record<string, string[]> = { m: ["le", "l'", "les"], f: ["la", "l'", "les"] };
 const PT_ART: Record<string, string[]> = { m: ["o", "os"], f: ["a", "as"] };
+// "el" for feminine nouns that start with a stressed a (el agua, el águila).
+const ES_ART: Record<string, string[]> = { m: ["el", "los"], f: ["la", "las", "el"] };
 
 function check(lang: TargetLang, name: string, bad: (i: Item) => string | false) {
   it(`${lang}: ${name}`, () => {
@@ -71,6 +73,7 @@ for (const lang of COURSE_LANGS) {
       if (lang === "de") return art === DE_ART[i.gender] ? false : `"${i.target}" vs gender ${i.gender}`;
       if (lang === "fr") return FR_ART[i.gender]?.includes(art) ? false : `"${i.target}" vs gender ${i.gender}`;
       if (lang === "pt") return PT_ART[i.gender]?.includes(art) ? false : `"${i.target}" vs gender ${i.gender}`;
+      if (lang === "es") return ES_ART[i.gender]?.includes(art) && (art !== "el" || i.gender === "m" || /^el h?[aá]/i.test(i.target)) ? false : `"${i.target}" vs gender ${i.gender}`;
       return IT_ART[i.gender]?.includes(art) ? false : `"${i.target}" vs gender ${i.gender}`;
     });
     if (lang === "de") {
@@ -88,6 +91,12 @@ for (const lang of COURSE_LANGS) {
       check(lang, "Portuguese: grave accent only in the crase (à, às, àquele, àquilo)", (i) => (/[àèìòù]/i.test(answers(i).replace(/(^|[^\p{L}])(àquel[ae]s?|àquilo|às?)(?=$|[^\p{L}])/giu, "$1")) ? `"${i.target}"` : false));
       check(lang, "Portuguese: no Spanish ñ in answers", (i) => (/ñ/i.test(answers(i)) ? `"${i.target}"` : false));
       check(lang, "Portuguese: no uncontracted preposition+article in answers (de o, em a, por os…)", (i) => (/(^|[^\p{L}])(de|em|por) (o|a|os|as)(?=$|[^\p{L}])/iu.test(answers(i)) ? `"${i.target}"` : false));
+    } else if (lang === "es") {
+      // Spanish uses only the acute accent (á é í ó ú), ñ and ü; and contracts a el → al, de el → del.
+      const answers = (i: Item) => [i.target, ...(i.accept ?? []).map((a) => a.text)].join(" | ");
+      check(lang, "Spanish: no grave or circumflex accents in answers", (i) => (/[àèìòùâêîôû]/i.test(answers(i)) ? `"${i.target}"` : false));
+      check(lang, "Spanish: no uncontracted a el / de el in answers", (i) => (/(^|[^\p{L}])(a|de) el(?=$|[^\p{L}])/iu.test(answers(i)) ? `"${i.target}"` : false));
+      check(lang, "Spanish: no vosotros forms in answers (Latin-American course)", (i) => (/(^|[^\p{L}])(vosotros|vosotras|os|habláis|tenéis|sois|estáis|queréis|vivís)(?=$|[^\p{L}])/iu.test(answers(i)) ? `"${i.target}"` : false));
     } else {
       check(lang, "Italian accents: no á í ó ú (Italian uses grave, acute only on é)", (i) => (/[áíóú]/.test([i.target, ...(i.accept ?? []).map((a) => a.text)].join(" ")) ? `"${i.target}"` : false));
       check(lang, "Italian elision uses an apostrophe, not pò", (i) => (/\bpò\b/.test(i.target) ? `"${i.target}"` : false));

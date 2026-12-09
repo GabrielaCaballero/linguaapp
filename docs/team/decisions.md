@@ -455,3 +455,27 @@ Format: date · who · decision · why
   "Let it rest a week?" under the correction.
 - Next (brainstorm with owner): isolate the specific mistake (spelling, ending, article, word
   order, wrong word), retry with another sentence of the same rule, and a "your weak spots" view.
+
+## 2026-12-09 · Spanish course started (hidden)
+
+- New target language `es`: neutral Latin-American Spanish (tú and ustedes, no vosotros; Spain's
+  words accepted where they differ: zumo, todo recto), for English speakers. Explained in English
+  only (`LANG_INFO.es.bases = ["en"]`), the mirror of the English course, which is explained in
+  Spanish only (2026-11-22). No Spanish-speaker explanation of Spanish. Items still carry both
+  glosses (the contract): `gloss.es` restates the Spanish (pack helper `src/content/es/b.ts`).
+- Hidden (`available: false`) until the course is longer and a native speaker has reviewed it.
+  Units 1–6 (A0–A1.1: greetings and tú/usted, origins and regular -ar/-ir verbs, numbers and age
+  with tener, café and articles/plurals/querer, family and possessives, places with estar/hay and
+  ser vs estar), 175 items, 12 grammar cards, 36 placement items A0–B2 (C1 joins with C1 units).
+  Audit hashes pinned after the author agent's own item-by-item read; re-pin after native review.
+- App for Spanish: checker treats a missing accent or ñ as "almost" (with the meaning note for
+  si/sí, tu/tú, el/él, esta/está, ano/año…), verb and plural endings as grammar, "a el"/"de el" as
+  a contraction error, tú forms for usted as a register error; article drill el/la/los/las;
+  accent keys á é í ó ú ñ ü ¿ ¡. Goal multiplier en→es 1.0 (FSI category I, like Italian).
+  Speech locale es-MX; recorded voice es-US-Chirp3-HD-Aoede (audio not generated yet).
+- Flag: Spain's red-yellow-red as the colours learners recognise for "Spanish" (Mexico's tricolour
+  without the eagle would look Italian). Owner may prefer another.
+- Evals: Spanish joins the strict content test, the "nothing used before it's taught" eval (units
+  1–6) and the checker table (24 cases). Checks about levels a course hasn't reached yet (A2+ "I
+  know my level", course top above A1) wait until it has units there (`reaches()` in
+  tests/evals/lib/langs.ts).

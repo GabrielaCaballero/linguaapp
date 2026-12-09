@@ -108,6 +108,24 @@ export const LANG_INFO: Record<TargetLang, LangInfo> = {
       es: ["saludar, decir tu nombre y de dónde eres?", "pedir un café y preguntar el precio?", "hablar de tu familia y de tu día?"],
     },
   },
+  es: {
+    // Neutral Latin-American Spanish (tú, ustedes; no voseo or vosotros), for English speakers:
+    // explained in English only, like the English course is explained in Spanish only
+    // (decisions.md 2026-12-09). Hidden until the course is long enough and reviewed.
+    available: false,
+    bases: ["en"],
+    native: "Español",
+    seal: "ES",
+    // Spain's red-yellow-red (1:2:1) as the colours learners recognise for Spanish; the course
+    // itself teaches Latin-American Spanish. Owner may prefer another flag.
+    flag: { dir: "h", colors: ["#aa151b", "#f1bf00", "#f1bf00", "#aa151b"] },
+    locale: "es-MX",
+    tag: { en: "About 560 million speakers (≈7% of the world) · Easy for English speakers", es: "Unos 560 millones de hablantes (≈7 % del mundo) · Se explica en inglés" },
+    canDo: {
+      en: ["say hello, your name and where you're from?", "order a coffee and ask the price?", "talk about your family and your day?"],
+      es: ["saludar, decir tu nombre y de dónde eres?", "pedir un café y preguntar el precio?", "hablar de tu familia y de tu día?"],
+    },
+  },
 };
 
 /** The courses learners can pick now. Every course is offered whatever the app's language

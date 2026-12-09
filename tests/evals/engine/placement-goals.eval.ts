@@ -1,6 +1,6 @@
 // Category: engine — placement (simulated learners, unit mapping, seeding) and goals math.
 import { LANG_INFO } from "@/content";
-import { COURSE_LANGS } from "../lib/langs";
+import { COURSE_LANGS, reaches } from "../lib/langs";
 import { describe, expect, it } from "vitest";
 import { courses } from "@/content";
 import type { BaseLang, PlacementItem, TargetLang } from "@/content/schema";
@@ -133,7 +133,7 @@ const NOW = new Date(2026, 10, 12, 9).getTime();
 const by = (months: number) => NOW + months * 30.44 * DAY;
 
 describe("goals math (spec §4.5)", () => {
-  it("multipliers per pair", () => expect(MULT).toEqual({ "es-it": 0.7, "en-it": 1.0, "en-de": 1.25, "es-de": 1.3, "es-fr": 0.8, "en-fr": 1.0, "es-en": 1.0, "en-en": 1.0, "es-pt": 0.7, "en-pt": 1.0 }));
+  it("multipliers per pair", () => expect(MULT).toEqual({ "es-it": 0.7, "en-it": 1.0, "en-de": 1.25, "es-de": 1.3, "es-fr": 0.8, "en-fr": 1.0, "es-en": 1.0, "en-en": 1.0, "es-pt": 0.7, "en-pt": 1.0, "en-es": 1.0, "es-es": 1.0 }));
   it("cumulative hours (B2 = 600, top of Cambridge's 500–600 band; C1 = 800, C2 = 1200)", () => expect(HOURS).toEqual({ A0: 0, "A1.1": 45, A1: 90, A2: 190, B1: 375, B2: 600, C1: 800, C2: 1200 }));
   for (const [lang, base] of PAIRS)
     for (const target of ["A1.1", "A1", "A2", "B1", "B2"] as const)
@@ -210,7 +210,9 @@ describe("GO-7 / GO-8: course scope and end of content", () => {
   it("course top follows the shipped units (no hard-coded A1)", () => {
     for (const lang of COURSE_LANGS) {
       const top = courseTop(courses[lang].units.map((u) => u.cefr));
-      expect(HOURS[top]).toBeGreaterThan(HOURS.A1);
+      // A course still being written (not past A1 yet) must not claim more than it has.
+      if (!reaches(lang, "A1.2")) expect(HOURS[top]).toBeLessThanOrEqual(HOURS.A1);
+      else expect(HOURS[top]).toBeGreaterThan(HOURS.A1);
     }
     expect(courseTop(["A0", "A1.1", "A1.1"])).toBe("A1.1");
     expect(courseTop(["A1.1", "A1.2"])).toBe("A1");
@@ -230,7 +232,7 @@ describe("GO-7 / GO-8: course scope and end of content", () => {
 describe("placement · \"I know my level\" (skip the test)", () => {
   for (const lang of COURSE_LANGS) {
     const us = courses[lang].units;
-    for (const level of ["A1.1", "A2", "B1", "B2"] as const) {
+    for (const level of (["A1.1", "A2", "B1", "B2"] as const).filter((l) => reaches(lang, l))) {
       it(`${lang} ${level}: starts at the first unit of that level, earlier units seeded, nothing later`, () => {
         const o = selfReported(us, level);
         const startU = us.find((u) => u.index === o.unit)!;

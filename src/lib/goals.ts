@@ -14,7 +14,7 @@ export const HOURS: Record<"A0" | GoalLevel, number> = { A0: 0, "A1.1": 45, A1: 
 /** Where a placed learner already is (placed band = roughly halfway through that band). */
 export const CURRENT_HOURS: Record<Cefr, number> = { A0: 0, "A1.1": 22.5, "A1.2": 67.5, A2: 140, B1: 282.5, B2: 487.5, C1: 700, C2: 1000 };
 
-export const MULT: Record<`${BaseLang}-${TargetLang}`, number> = { "es-it": 0.7, "en-it": 1.0, "en-de": 1.25, "es-de": 1.3, "es-fr": 0.8, "en-fr": 1.0, "es-en": 1.0, "en-en": 1.0, "es-pt": 0.7, "en-pt": 1.0 };
+export const MULT: Record<`${BaseLang}-${TargetLang}`, number> = { "es-it": 0.7, "en-it": 1.0, "en-de": 1.25, "es-de": 1.3, "es-fr": 0.8, "en-fr": 1.0, "es-en": 1.0, "en-en": 1.0, "es-pt": 0.7, "en-pt": 1.0, "en-es": 1.0, "es-es": 1.0 };
 
 export const LEVELS: GoalLevel[] = ["A1.1", "A1", "A2", "B1", "B2", "C1", "C2"];
 export const MIN_CLAMP = 5;
