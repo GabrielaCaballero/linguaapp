@@ -1,10 +1,11 @@
 import type { GrammarPoint } from "../schema";
 import { g } from "./b";
+import { grammar2 } from "./grammar2";
 
 // Grammar points for Spanish units 1–6 (content v2.1): the rule, how to work it out, the table,
 // examples and the classic mistake for English speakers. Items link to them through `grammar` /
 // `ruleId`. Written for English speakers; the Spanish side mirrors it (the contract needs both).
-export const grammar: GrammarPoint[] = [
+const core: GrammarPoint[] = [
   // ── u01 ──────────────────────────────────────────────────
   {
     id: "es-g-tu-usted",
@@ -380,3 +381,5 @@ export const grammar: GrammarPoint[] = [
     pitfalls: g("'Soy bien' and '¿Dónde es el baño?' are classic mistakes: feelings and locations take estar.", "«Soy bien» y «¿Dónde es el baño?» son errores típicos: van con «estar»."),
   },
 ];
+
+export const grammar: GrammarPoint[] = [...core, ...grammar2];

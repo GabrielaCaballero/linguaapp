@@ -29,3 +29,45 @@ export function buildEs(n: number, cefr: Cefr, drafts: EsDraft[]): Item[] {
     }),
   );
 }
+
+// ── Compact constructors for units 7+ (one line per everyday item) ─────────────────────────
+type Extra = Partial<EsDraft>;
+type Pair = [en: string, es: string];
+const tagsOr = (x: Extra, t: string[]) => x.tags ?? t;
+
+export const noun = (id: string, target: string, gender: "m" | "f", plural: string, en: string, distractors: string[], x: Extra = {}): EsDraft =>
+  ({ id, type: "word", pos: "noun", target, gender, plural, en, distractors, ...x, tags: tagsOr(x, ["vocab", "noun"]) });
+export const word = (id: string, pos: NonNullable<EsDraft["pos"]>, target: string, en: string, distractors: string[], x: Extra = {}): EsDraft =>
+  ({ id, type: "word", pos, target, en, distractors, ...x, tags: tagsOr(x, ["vocab"]) });
+export const phrase = (id: string, target: string, en: string, distractors: string[], x: Extra = {}): EsDraft =>
+  ({ id, type: "phrase", pos: "phrase", target, en, distractors, ...x, tags: tagsOr(x, ["chunk"]) });
+export const sent = (id: string, target: string, en: string, distractors: string[], x: Extra = {}): EsDraft =>
+  ({ id, type: "sentence", target, en, distractors, ...x, tags: tagsOr(x, ["sentence"]) });
+
+/** A rule card item: rule, table (+ row meanings), and a question whose key is written first. */
+export const pat = (
+  id: string, target: string, en: string, grammarId: string, rule: Pair, table: string[][] | null, meanings: (Pair | null)[] | null,
+  prompt: Pair, options: string[], x: Extra = {},
+): EsDraft => ({
+  id, type: "pattern", target, en,
+  pattern: { rule: g(...rule), ...(table ? { table } : {}), ...(meanings ? { meanings: meanings.map((m) => (m ? g(...m) : null)) } : {}) },
+  question: { prompt: g(...prompt), options, answer: 0 },
+  exercises: ["question"], grammar: [grammarId], ...x, tags: tagsOr(x, ["grammar"]),
+});
+
+/** A paradigm table to type: [label, answer] cells. */
+export const tab = (id: string, target: string, spoken: string, en: string, grammarId: string, caption: Pair, cells: [string, string][], x: Extra = {}): EsDraft => ({
+  id, type: "paradigm", target, spoken, en, grammar: [grammarId],
+  paradigm: { caption: g(...caption), cells: cells.map(([label, answer]) => ({ label, answer, ruleId: grammarId })) },
+  ...x, tags: tagsOr(x, ["grammar", "table"]),
+});
+
+export const lis = (id: string, target: string, en: string, prompt: Pair, options: Pair[], x: Extra = {}): EsDraft => ({
+  id, type: "listening", target, en, question: { prompt: g(...prompt), options: options.map((o) => g(...o)), answer: 0 }, ...x, tags: tagsOr(x, ["listening"]),
+});
+
+export const dlg = (id: string, turns: ["A" | "B", string, string][], key: number, prompt: Pair, options: Pair[], x: Extra = {}): EsDraft => ({
+  id, type: "dialogue", target: turns[key][1], en: turns[key][2],
+  turns: turns.map(([who, target, en]) => ({ who, target, en })),
+  question: { prompt: g(...prompt), options: options.map((o) => g(...o)), answer: 0 }, ...x, tags: tagsOr(x, ["dialogue"]),
+});
