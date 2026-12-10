@@ -1,6 +1,7 @@
 import type { GrammarPoint } from "../schema";
 import { g } from "./b";
 import { grammar2 } from "./grammar2";
+import { grammar3 } from "./grammar3";
 
 // Grammar points for Spanish units 1–6 (content v2.1): the rule, how to work it out, the table,
 // examples and the classic mistake for English speakers. Items link to them through `grammar` /
@@ -382,4 +383,4 @@ const core: GrammarPoint[] = [
   },
 ];
 
-export const grammar: GrammarPoint[] = [...core, ...grammar2];
+export const grammar: GrammarPoint[] = [...core, ...grammar2, ...grammar3];
