@@ -1,0 +1,43 @@
+import type { Unit } from "../schema";
+import { buildEs, phrase, sent, pat, word, lis, dlg } from "./b";
+
+export const unit: Unit = {
+  id: "es-u28",
+  lang: "es",
+  index: 28,
+  cefr: "C1",
+  title: { target: "Entre líneas", es: "Entre líneas", en: "Between the lines" },
+  canDo: [
+    { es: "Puedo entender ironía y matices en la conversación.", en: "I can understand irony and nuance in conversation." },
+    { es: "Puedo usar marcadores conversacionales.", en: "I can use conversational markers." },
+    { es: "Puedo destacar un tema al principio de la frase.", en: "I can put a topic first in a sentence." },
+  ],
+  icon: "😏",
+  items: buildEs(28, "C1", [
+    pat("pat-marcadores", "pues · bueno · o sea · es que · vamos", "conversational markers", "es-g-marcadores",
+      ["Small words manage spoken Spanish: 'bueno' (well, OK), 'pues' (well, so), 'o sea' (I mean), 'es que' (the thing is), 'vamos' (let's face it). Tone carries much of their meaning.", "Organizan la conversación y matizan el tono."],
+      [["bueno"], ["pues"], ["o sea"], ["es que"], ["vamos"]], [["well, OK", "aceptar"], ["well, so", "empezar a responder"], ["I mean", "reformular"], ["the thing is", "justificarse"], ["let's face it", "resumir con énfasis"]],
+      ["Which marker introduces an excuse?", "¿Qué marcador introduce una excusa?"], ["es que", "o sea", "bueno"]),
+    sent("es-que-tengo-trabajo", "Es que tengo muchísimo trabajo esta semana.", "The thing is, I've got loads of work this week.", ["Es porque tengo muchísimo trabajo esta semana que.", "Es que tengo muchísima trabajo esta semana.", "Es que tenga muchísimo trabajo esta semana."]),
+    sent("vamos-carisimo", "No es caro; vamos, es carísimo.", "It's not expensive; I mean, it's outrageously expensive.", ["No es caro; vamos, está carísimo ayer.", "No es caro; vámonos, es carísimo.", "No es caro; vamos, es carísima."]),
+    phrase("ya-ya", "Ya, ya…", "Yeah, right… (ironic)", ["Ya, yo…", "Y ya…", "Ya está, ya…"], { note: { en: "Said with a falling tone, it signals disbelief." } }),
+    phrase("menudo-dia", "¡Menudo día!", "What a day! (ironic or emphatic)", ["¡Menudo días!", "¡Menuda día!", "¡Minuto día!"]),
+    word("vaya", "other", "vaya", "wow / well, well / what a…", ["valla", "baya", "vaga"], { note: { en: "'¡Vaya!' expresses surprise or disappointment; 'valla' (fence) and 'baya' (berry) sound the same." } }),
+    pat("pat-lo-de", "lo de… · lo cual", "lo de, lo cual", "es-g-lo-de",
+      ["'lo de' + noun or infinitive refers to a matter both speakers know. 'lo cual' after a comma refers back to a whole idea.", "«lo de» = el asunto de; «lo cual» = todo lo anterior."],
+      [["¿Sabes lo de Carlos?"], ["Ganó, lo cual nos sorprendió."]], [["Have you heard about Carlos?", "asunto conocido"], ["She won, which surprised us.", "idea anterior"]],
+      ["Complete: 'Llegó tarde otra vez, ___ me molestó mucho.'", "Completa: «Llegó tarde otra vez, ___ me molestó mucho.»"], ["lo cual", "el cual", "cual"]),
+    sent("lo-de-ayer", "Lo de ayer fue un malentendido.", "What happened yesterday was a misunderstanding.", ["El de ayer fue un malentendido.", "Lo de ayer fue una malentendida.", "Lo de ayer era un malentendido mañana."]),
+    sent("lo-cual-me-parecio-raro", "No contestó, lo cual me pareció raro.", "He didn't answer, which seemed odd to me.", ["No contestó, el cual me pareció raro.", "No contestó, lo cual me parecí raro.", "No contestó, cual lo me pareció raro."]),
+    pat("pat-dislocacion", "El libro, lo compré ayer.", "fronting with a pronoun", "es-g-dislocacion",
+      ["To make an object the topic, move it to the front and repeat it with a pronoun: 'Ese informe lo escribió Laura'.", "Objeto delante + pronombre que lo repite."],
+      [["El libro, lo compré ayer."], ["A tu hermana no la he visto."]], [["The book, I bought it yesterday.", "objeto directo"], ["Your sister, I haven't seen her.", "persona"]],
+      ["Complete: 'Las fotos ya ___ mandé.'", "Completa: «Las fotos ya ___ mandé.»"], ["las", "los", "les"]),
+    sent("a-ese-senor", "A ese señor no lo conozco de nada.", "I don't know that man at all.", ["A ese señor no le lo conozco de nada.", "Ese señor no conozco de nada lo.", "A ese señor no lo conozco por nada."], { accept: [{ text: "A ese señor no le conozco de nada." }] }),
+    sent("eso-no-te-lo-puedo-decir", "Eso no te lo puedo decir.", "That I can't tell you. (informal)", ["Eso no te puedo lo decir.", "Eso no lo te puedo decir.", "Eso no te lo puedo decirlo."], { register: "informal" }),
+    lis("lis-ironia", "—¿Qué tal la reunión? —Genial. Tres horas para decidir que nos volveremos a reunir. Vamos, productivísima.", "“How was the meeting?” “Great. Three hours to decide we'll meet again. I mean, incredibly productive.”",
+      ["What does the speaker really think of the meeting?", "¿Qué opina realmente de la reunión?"], [["It was a waste of time", "Fue una pérdida de tiempo"], ["It was very productive", "Fue muy productiva"], ["It was too short", "Fue demasiado corta"]]),
+    dlg("dlg-ironia", [["A", "¿Y lo de tu jefe? ¿Al final te subió el sueldo?", "And the thing with your boss? Did he give you a raise in the end?"], ["B", "Sí, claro. Me subió el sueldo y me regaló un coche.", "Oh sure. He raised my salary and gave me a car."], ["A", "Ya, ya… O sea, que no.", "Yeah, right… So, no."]], 1,
+      ["What does B mean?", "¿Qué quiere decir B?"], [["The boss didn't give a raise", "El jefe no le subió el sueldo"], ["B got a car", "B recibió un coche"], ["B got a big raise", "B tuvo una gran subida"]]),
+  ]),
+};

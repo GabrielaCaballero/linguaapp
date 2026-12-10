@@ -2,11 +2,10 @@ import type { PlacementItem } from "../schema";
 import { spreadAnswers } from "../build";
 import { g } from "./b";
 
-// 36 items · 6 per band (A0, A1.1, A1.2, A2, B1, B2) · per band: 2 vocab, 2 grammar, 1 listening,
-// 1 reading. The bank covers the whole range so the test measures learners above the units that
-// exist so far (A0–A1.1); only A0/A1.1 items seed unit items. Options are authored with the key
+// 42 items · 6 per band (A0, A1.1, A1.2, A2, B1, B2, C1) · per band: 2 vocab, 2 grammar, 1 listening,
+// 1 reading. Units now run A0–C1; only A0/A1.1 items seed unit items. Options are authored with the key
 // first; spreadAnswers() rotates them deterministically.
-// b: A0 −2.5 · A1.1 −1.5 · A1.2 −0.5 · A2 +0.5 · B1 +1.5 · B2 +2.5 (±0.4 within band).
+// b: A0 −2.5 · A1.1 −1.5 · A1.2 −0.5 · A2 +0.5 · B1 +1.5 · B2 +2.5 · C1 +3.3 (±0.4 within band).
 const MEAN = g("What does it mean?", "¿Qué significa?");
 const DONE = g("Complete the sentence.", "Completa la frase.");
 const HEAR = g("What did you hear?", "¿Qué escuchaste?");
@@ -182,6 +181,31 @@ const bank: PlacementItem[] = [
   {
     id: "es-p-36", lang: "es", cefr: "B2", b: 2.2, skill: "reading", kind: "mcq", stem: "Pese a las críticas iniciales, la nueva línea de tren ha reducido a la mitad el tiempo de viaje entre ambas ciudades, lo que ha terminado por convencer a los más escépticos.",
     mcq: { prompt: g("What does the text say about the new train line?", "¿Qué dice el texto de la nueva línea de tren?"), options: [g("It halved travel time and won over the skeptics", "Redujo el viaje a la mitad y convenció a los escépticos"), g("It was criticized and then cancelled", "Fue criticada y luego cancelada"), g("It doubled travel time between the cities", "Duplicó el tiempo de viaje"), g("The skeptics are still against it", "Los escépticos siguen en contra")], answer: 0 },
+  },
+  // ── C1 ─────────────────────────────────────────────────────
+  {
+    id: "es-p-37", lang: "es", cefr: "C1", b: 3.1, skill: "vocab", kind: "mcq", stem: "La reforma ha quedado en papel mojado.",
+    mcq: { prompt: MEAN, options: [g("The reform has come to nothing in practice.", "La reforma no se ha aplicado."), g("The reform was printed on wet paper.", "La reforma se imprimió en papel húmedo."), g("The reform has been approved in writing.", "La reforma se aprobó por escrito."), g("The reform is still being drafted.", "La reforma aún se está redactando.")], answer: 0 },
+  },
+  {
+    id: "es-p-38", lang: "es", cefr: "C1", b: 3.5, skill: "vocab", kind: "mcq", stem: "El ministro se escudó en tecnicismos para no responder.",
+    mcq: { prompt: MEAN, options: [g("The minister hid behind technicalities to avoid answering.", "El ministro usó tecnicismos como excusa para no responder."), g("The minister explained the technical details clearly.", "El ministro explicó claramente los detalles técnicos."), g("The minister asked technicians to answer for him.", "El ministro pidió a los técnicos que respondieran."), g("The minister defended the technicians.", "El ministro defendió a los técnicos.")], answer: 0 },
+  },
+  {
+    id: "es-p-39", lang: "es", cefr: "C1", b: 3.2, skill: "grammar", kind: "cloze", stem: "No firmaremos el acuerdo a menos que ___ la cláusula de penalización.",
+    mcq: { prompt: DONE, options: ["eliminen", "eliminan", "eliminarán", "eliminarían"], answer: 0 },
+  },
+  {
+    id: "es-p-40", lang: "es", cefr: "C1", b: 3.6, skill: "grammar", kind: "cloze", stem: "Es una ciudad ___ calles conservan el trazado medieval.",
+    mcq: { prompt: DONE, options: ["cuyas", "cuya", "que sus", "cuyos"], answer: 0 },
+  },
+  {
+    id: "es-p-41", lang: "es", cefr: "C1", b: 3.0, skill: "listening", kind: "listen", spoken: "Por mucho que insistan, no pienso cambiar de opinión; de haberlo sabido antes, ni siquiera habría aceptado la reunión.",
+    mcq: { prompt: g("What is the speaker's position?", "¿Cuál es la postura del hablante?"), options: [g("Firm: they won't change their mind and regret agreeing to meet", "Firme: no cambiará de opinión y lamenta haber aceptado la reunión"), g("Open to persuasion if they insist", "Abierto a cambiar si insisten"), g("Happy they agreed to the meeting", "Contento de haber aceptado la reunión"), g("Unsure what was decided", "No sabe qué se decidió")], answer: 0 },
+  },
+  {
+    id: "es-p-42", lang: "es", cefr: "C1", b: 3.4, skill: "reading", kind: "mcq", stem: "Si bien el informe reconoce avances en materia de empleo, advierte de que, de no corregirse la brecha salarial, los logros alcanzados podrían quedar en entredicho.",
+    mcq: { prompt: g("What does the report warn about?", "¿De qué advierte el informe?"), options: [g("Progress could be undermined if the wage gap isn't fixed", "Los avances peligran si no se corrige la brecha salarial"), g("Employment has not improved at all", "El empleo no ha mejorado nada"), g("The wage gap has already been closed", "La brecha salarial ya se ha cerrado"), g("The report's figures are unreliable", "Las cifras del informe no son fiables")], answer: 0 },
   },
 ];
 

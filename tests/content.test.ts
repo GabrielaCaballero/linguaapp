@@ -131,12 +131,12 @@ describe("real course packs (@/content)", () => {
     it(`${lang}: has at least one unit with items`, () => expect(pack.units.some((u) => u.items.length > 0)).toBe(true));
   }
   // Spanish is being written (decisions.md 2026-12-09): every rule applies; its placement bank
-  // covers A0–B2 (C1 joins when the course has C1 units).
+  // covers A0–C1.
   const es = real.es;
   it("es: pack exists", () => expect(es).toBeTruthy());
   if (es) {
     it("es: follows every content rule", () => {
-      const problems = validate(es, { strictPlacement: true, bands: BANDS.filter((b) => b !== "C1") });
+      const problems = validate(es, { strictPlacement: true, bands: BANDS });
       expect(problems, problems.slice(0, 40).join("\n")).toEqual([]);
     });
   }
