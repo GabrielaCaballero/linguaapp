@@ -46,5 +46,16 @@ export const unit: Unit = {
       ["What must candidates have?", "¿Qué deben tener los candidatos?"], [["Advanced English", "Inglés avanzado"], ["A car", "Coche"], ["Weekend availability", "Disponibilidad los fines de semana"]]),
     dlg("dlg-entrevista", [["A", "¿Por qué le gustaría trabajar con nosotros?", "Why would you like to work with us?"], ["B", "Me interesa mucho el sector y creo que podría aprender mucho aquí.", "I'm very interested in the sector and I think I could learn a lot here."], ["A", "¿Cuándo podría empezar?", "When could you start?"], ["B", "A principios del mes que viene.", "At the beginning of next month."]], 3,
       ["When could B start?", "¿Cuándo podría empezar B?"], [["Early next month", "A principios del mes que viene"], ["Tomorrow", "Mañana"], ["Next year", "El año que viene"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    pat("pat-desde-hace", "desde hace · hace … que", "how long (and still going)", "es-g-desde-hace",
+      ["For something that started in the past and is still true, use the present: 'Trabajo aquí desde hace dos años' or 'Hace dos años que trabajo aquí'. 'desde' alone takes a starting point: 'desde enero'.", "Acción que continúa: presente + desde hace."],
+      [["Trabajo aquí desde hace un año."], ["Hace un año que trabajo aquí."], ["Trabajo aquí desde enero."]], [["I've worked here for a year.", "desde hace"], ["I've worked here for a year.", "hace … que"], ["I've worked here since January.", "desde"]],
+      ["'I've been studying Spanish for six months' is…", "«I've been studying Spanish for six months» es…"], ["Estudio español desde hace seis meses.", "He estudiado español desde seis meses.", "Estudio español desde seis meses hace."]),
+    sent("trabajo-aqui-desde", "Trabajo en esta oficina desde hace dos años.", "I've worked in this office for two years.", ["Trabajo en esta oficina desde dos años.", "Trabajo en esta oficina hace desde dos años.", "Trabajo en esta oficina por hace dos años."], { note: { en: "Spanish uses the present for an ongoing situation where English says 'have worked'." } }),
+    noun("el-horario", "el horario", "m", "los horarios", "the schedule / the working hours", ["el horóscopo", "el hornero", "el honorario"], { note: { en: "'horario de oficina' means office hours." } }),
+    noun("la-oficina", "la oficina", "f", "las oficinas", "the office", ["la cocina", "la oficial", "la ficha"]),
+    noun("el-cliente", "el cliente", "m", "los clientes", "the client / the customer", ["el clima", "el cliché", "el diente"], { accept: [{ text: "la cliente" }, { text: "la clienta" }], note: { en: "For a woman, 'la cliente' or 'la clienta'." } }),
+    word("ganar", "verb", "ganar", "to earn / to win", ["gastar", "ganador", "gozar"], { note: { en: "'ganar dinero' (to earn money), 'ganar un partido' (to win a match)." } }),
+    phrase("estar-sin-trabajo", "estar sin trabajo", "to be out of work", ["ser sin trabajo", "estar con sin trabajo", "estar sin trabajos de"], { accept: [{ text: "estar desempleado" }], note: { en: "In Spain also 'estar en paro'." } }),
   ]),
 };

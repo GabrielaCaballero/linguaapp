@@ -47,5 +47,13 @@ export const unit: Unit = {
       ["What is the speaker's view?", "¿Qué opina la persona?"], [["Working from home isn't better for everyone", "Trabajar desde casa no es mejor para todos"], ["Working from home is better for everyone", "Trabajar desde casa es mejor para todos"], ["Offices should close", "Las oficinas deben cerrar"]]),
     dlg("dlg-debate", [["A", "Yo creo que la ciudad necesita más bicicletas públicas.", "I think the city needs more public bikes."], ["B", "Tienes razón, pero dudo que el ayuntamiento tenga dinero.", "You're right, but I doubt the city council has the money."], ["A", "Ojalá lo encuentren. Sería bueno para todos.", "I hope they find it. It would be good for everyone."]], 1,
       ["What does B doubt?", "¿De qué duda B?"], [["That the council has the money", "Que el ayuntamiento tenga dinero"], ["That bikes are useful", "Que las bicicletas sean útiles"], ["That A is right", "Que A tenga razón"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    word("creer", "verb", "creer", "to believe / to think", ["crear", "crecer", "querer"], { note: { en: "'Creo que no' means I don't think so." } }),
+    phrase("creo-que-si", "Creo que sí.", "I think so.", ["Creo sí.", "Creo que sí es.", "Creo de sí."]),
+    phrase("depende", "Depende.", "It depends.", ["Es depende.", "Depende de.", "Dependo."], { note: { en: "'Depende de ti' means it's up to you." } }),
+    noun("la-razon", "la razón", "f", "las razones", "the reason", ["la ración", "la región", "la raza"], { note: { en: "'tener razón' means to be right." } }),
+    sent("es-importante-que", "Es importante que descanses.", "It's important that you rest. (informal)", ["Es importante que descansas.", "Es importante descanses que.", "Es importante que descansar tú."], { register: "informal", note: { en: "Judgements like 'es importante que' and 'es necesario que' take the subjunctive." } }),
+    sent("dudo-que-venga", "Dudo que venga a la reunión.", "I doubt he'll come to the meeting.", ["Dudo que viene a la reunión.", "Dudo que vendrá a la reunión ayer.", "Dudo de que vengo a la reunión."], { note: { en: "Doubt takes the subjunctive: 'dudo que venga'." } }),
+    phrase("por-un-lado", "por un lado… por otro…", "on the one hand… on the other…", ["de un lado… del otro…", "por un lado… por otra lado…", "por uno lado… por otro…"], { accept: [{ text: "por una parte… por otra…" }], note: { en: "Also 'por una parte… por otra…'." } }),
   ]),
 };

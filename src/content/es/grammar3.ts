@@ -159,4 +159,22 @@ export const grammar3: GrammarPoint[] = [
     table: { head: ["activa", "pasiva"], rows: [["La policía detuvo al ladrón.", "El ladrón fue detenido."], ["Gaudí diseñó la iglesia.", "La iglesia fue diseñada por Gaudí."]] },
     ex: [["El puente fue inaugurado en 2010.", "The bridge was opened in 2010."], ["Los resultados serán publicados mañana.", "The results will be published tomorrow."]],
   }),
+  // ── added 2026-12-11 ──
+  card({
+    id: "es-g-desde-hace", cefr: "B1",
+    t: ["How long: desde hace, hace … que", "Duración: «desde hace», «hace … que»"],
+    s: ["present + desde hace + time · Hace + time + que + present.", "presente + desde hace; hace … que + presente."],
+    r: ["For something that started in the past and is still true, Spanish uses the present, not a perfect tense: 'Vivo aquí desde hace tres años' or 'Hace tres años que vivo aquí'. 'desde' alone takes a starting point: 'desde 2020', 'desde el lunes'.", "Acción que sigue: presente; «desde» + punto de inicio."],
+    table: { head: ["estructura", "ejemplo"], rows: [["desde hace", "Trabajo aquí desde hace un año."], ["hace … que", "Hace un año que trabajo aquí."], ["desde", "Trabajo aquí desde enero."]] },
+    ex: [["Estudio español desde hace seis meses.", "I've been studying Spanish for six months."], ["¿Cuánto tiempo hace que se conocen?", "How long have you known each other?"]],
+    p: ["English 'I have lived here for three years' is not 'He vivido aquí por tres años': say 'Vivo aquí desde hace tres años'.", "«Vivo aquí desde hace tres años»."],
+  }),
+  card({
+    id: "es-g-progresivo-pasado", cefr: "B1",
+    t: ["Past progressive: estaba + gerund", "«estaba» + gerundio"],
+    s: ["estaba, estabas… + gerund = was doing; interrupted by a preterite.", "estaba + gerundio, interrumpido por un pretérito."],
+    r: ["'estaba' + gerund describes an action in progress at a past moment, often the background when something else happened: 'Estaba duchándome cuando sonó el teléfono'. It is close to the plain imperfect but stresses the moment.", "Acción en curso en el pasado, a menudo interrumpida."],
+    table: { head: ["en curso", "interrupción"], rows: [["Estaba cocinando…", "…cuando llegaste."], ["Estábamos cenando…", "…cuando se fue la luz."]] },
+    ex: [["¿Qué estabas haciendo a las ocho?", "What were you doing at eight?"], ["Estaba leyendo cuando me llamaste.", "I was reading when you called me."]],
+  }),
 ];

@@ -43,5 +43,15 @@ export const unit: Unit = {
       ["What happened to pollution?", "¿Qué pasó con la contaminación?"], [["It fell by ten percent", "Bajó un diez por ciento"], ["It rose by ten percent", "Subió un diez por ciento"], ["It stayed the same", "Siguió igual"]]),
     dlg("dlg-reciclaje", [["A", "¿Dónde se tiran las botellas de vidrio?", "Where do glass bottles go?"], ["B", "En el contenedor verde, el de la esquina.", "In the green bin, the one on the corner."], ["A", "¿Y el plástico?", "And plastic?"], ["B", "En el amarillo. Aquí se recicla casi todo.", "In the yellow one. Almost everything gets recycled here."]], 1,
       ["Where does glass go?", "¿Dónde va el vidrio?"], [["In the green bin", "En el contenedor verde"], ["In the yellow bin", "En el contenedor amarillo"], ["In the trash", "En la basura"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-vidrio", "el vidrio", "m", "los vidrios", "glass (material)", ["el vino", "el video", "el vicio"], { note: { en: "A drinking glass is 'un vaso'." } }),
+    noun("el-plastico", "el plástico", "m", "los plásticos", "plastic", ["el plato", "el elástico", "el plástica"]),
+    noun("la-energia", "la energía", "f", "las energías", "energy", ["la alergia", "la enfermería", "la estrategia"]),
+    noun("el-clima", "el clima", "m", "los climas", "the climate", ["la cima", "el clic", "el cliente"], { note: { en: "Masculine despite the -a, like 'el problema'." } }),
+    word("proteger", "verb", "proteger", "to protect", ["protestar", "prometer", "proyectar"], { note: { en: "'yo protejo': g becomes j before o." } }),
+    word("tirar", "verb", "tirar", "to throw away / to throw", ["tiritar", "girar", "tirano"], { note: { en: "'tirar la basura' means to throw away or take out the trash." } }),
+    sent("se-prohibe-fumar", "Se prohíbe fumar en todo el edificio.", "Smoking is prohibited throughout the building.", ["Se prohíben fumar en todo el edificio.", "Se prohíbe fumando en todo el edificio.", "Prohíbe se fumar en todo el edificio."], { note: { en: "With an infinitive the verb stays singular: 'Se prohíbe fumar'." } }),
+    sent("hay-que-separar", "Hay que separar la basura en casa.", "You have to separate the trash at home.", ["Hay separar la basura en casa.", "Hay que separando la basura en casa.", "Hay de separar la basura en casa."]),
+    phrase("cambio-climatico", "el cambio climático", "climate change", ["el climático cambio", "la cambio climática", "el cambio clímax"]),
   ]),
 };

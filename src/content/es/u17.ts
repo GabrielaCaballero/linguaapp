@@ -43,5 +43,17 @@ export const unit: Unit = {
       ["Where does the speaker actually live?", "¿Dónde vive realmente?"], [["In the city centre", "En el centro de la ciudad"], ["Near the sea", "Cerca del mar"], ["In the mountains", "En la montaña"]]),
     dlg("dlg-loteria", [["A", "¿Qué harías si te tocara la lotería?", "What would you do if you won the lottery?"], ["B", "Dejaría el trabajo y me compraría una casa en la playa. ¿Y tú?", "I'd quit my job and buy myself a house on the beach. And you?"], ["A", "Yo seguiría trabajando, pero viajaría mucho más.", "I'd keep working, but I'd travel a lot more."]], 2,
       ["What would A do?", "¿Qué haría A?"], [["Keep working and travel more", "Seguir trabajando y viajar más"], ["Quit work", "Dejar el trabajo"], ["Buy a beach house", "Comprar una casa en la playa"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("la-isla", "la isla", "f", "las islas", "the island", ["la silla", "la ola", "la villa"]),
+    noun("el-mundo", "el mundo", "m", "los mundos", "the world", ["el mudo", "el mando", "el muro"], { note: { en: "'todo el mundo' means everybody, not the whole world." } }),
+    word("imaginar", "verb", "imaginar", "to imagine", ["imaginación", "iluminar", "emigrar"]),
+    word("cambiar", "verb", "cambiar", "to change", ["caminar", "cambio", "cansar"], { note: { en: "'cambiar de' + noun: 'cambiar de trabajo' (to change jobs)." } }),
+    word("quizas", "adv", "quizás", "perhaps (often + subjunctive)", ["quieras", "cualquiera", "quinto"], { accept: [{ text: "quizá" }], note: { en: "With the subjunctive it sounds less sure: 'Quizás venga'." } }),
+    sent("si-pudiera-elegir", "Si pudiera elegir, viviría en una isla.", "If I could choose, I'd live on an island.", ["Si podría elegir, viviría en una isla.", "Si pudiera elegir, vivo en una isla.", "Si puedo elegir, viviría en una isla."]),
+    sent("si-fuera-tu", "Si fuera tú, cambiaría de trabajo.", "If I were you, I'd change jobs.", ["Si sería tú, cambiaría de trabajo.", "Si fuera tú, cambiaré de trabajo.", "Si fuera tú, cambiaría trabajo de."]),
+    sent("me-gustaria-que", "Me gustaría que el mundo fuera más justo.", "I'd like the world to be fairer.", ["Me gustaría que el mundo es más justo.", "Me gustaría el mundo fuera más justo.", "Me gustaría que el mundo sería más justo."], { note: { en: "After a conditional, 'que' takes the imperfect subjunctive: 'fuera'." } }),
+    phrase("ni-loco", "¡Ni loco!", "No way! / Not on your life!", ["¡No loco!", "¡Ni locos de!", "¡Ni loco no!"], { accept: [{ text: "¡Ni loca!" }], note: { en: "A woman says '¡Ni loca!'." } }),
+    sent("que-harias-tu", "¿Qué harías tú en mi lugar?", "What would you do in my place? (informal)", ["¿Qué hacías tú en mi lugar?", "¿Qué harás tú en mi lugar ayer?", "¿Qué harías tú a mi lugar?"], { register: "informal" }),
+    phrase("seria-genial", "Sería genial.", "That would be great.", ["Fuera genial.", "Será genial ayer.", "Sería genial es."]),
   ]),
 };

@@ -44,5 +44,18 @@ export const unit: Unit = {
       ["What had caused the problem?", "¿Qué había causado el problema?"], [["The cat had pulled a cable", "El gato había tirado un cable"], ["A storm", "Una tormenta"], ["A neighbour", "Un vecino"]]),
     dlg("dlg-historia", [["A", "¿Por qué llegaste tan tarde?", "Why were you so late?"], ["B", "Perdí el autobús. Cuando llegué a la parada, ya había salido.", "I missed the bus. When I got to the stop, it had already left."], ["A", "¿Y qué hiciste?", "And what did you do?"], ["B", "Esperé el siguiente, que tardó cuarenta minutos.", "I waited for the next one, which took forty minutes."]], 1,
       ["Why did B miss the bus?", "¿Por qué perdió B el autobús?"], [["It had already left", "Ya había salido"], ["It was full", "Estaba lleno"], ["It didn't come", "No pasó"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    pat("pat-progresivo-pasado", "estaba + gerundio", "was doing", "es-g-progresivo-pasado",
+      ["'estaba' + gerund describes an action in progress at a past moment, often the background when something else happened: 'Estaba duchándome cuando sonó el teléfono'.", "estaba + gerundio, a menudo interrumpido por un pretérito."],
+      [["Estaba cocinando…", "…cuando llegaste."]], [["I was cooking… / …when you arrived.", "acción en curso / interrupción"]],
+      ["Complete: '___ en la cama cuando oí un ruido.' (leer, yo)", "Completa: «___ en la cama cuando oí un ruido.» (leer, yo)"], ["Estaba leyendo", "Estuve leyendo", "Estoy leyendo"]),
+    sent("estaba-durmiendo", "Estaba durmiendo cuando sonó el teléfono.", "I was sleeping when the phone rang.", ["Estaba dormiendo cuando sonó el teléfono.", "Era durmiendo cuando sonó el teléfono.", "Estaba durmiendo cuando suena el teléfono ayer."]),
+    noun("el-cuento", "el cuento", "m", "los cuentos", "the tale / the fairy tale", ["la cuenta", "el cuarto", "el cuello"]),
+    noun("el-protagonista", "el protagonista", "m", "los protagonistas", "the main character", ["el antagonista", "el protagonismo", "el pronóstico"], { accept: [{ text: "la protagonista" }], note: { en: "Same form for a woman: 'la protagonista'." } }),
+    word("entonces", "adv", "entonces", "then / so", ["enfrente", "entretanto", "en todo"], { note: { en: "'entonces' moves a story on (then) or draws a conclusion (so)." } }),
+    word("luego", "adv", "luego", "later / afterwards", ["lugar", "lejos", "juego"], { note: { en: "'Hasta luego' (see you later) uses the same word." } }),
+    phrase("de-pronto", "de pronto", "all of a sudden", ["de prontos", "a pronto", "por pronto"], { note: { en: "Same as 'de repente'." } }),
+    sent("me-di-cuenta", "Al final me di cuenta de que nadie me escuchaba.", "In the end I realised nobody was listening to me.", ["Al final me di cuenta que de nadie me escuchaba.", "Al final me daba cuenta de que nadie me escuchó siempre.", "Al final me di cuenta de que nadie no me escuchaba."], { note: { en: "'darse cuenta de' means to realise; keep the 'de'." } }),
+    phrase("colorin-colorado", "Y colorín colorado, este cuento se ha acabado.", "And that's the end of the story. (closing a tale)", ["Y colorín colorado, este cuento se acabó ha.", "Y colorado colorín, este cuento se ha acabado.", "Y colorín colorado, esta cuento se ha acabado."], { note: { en: "The traditional closing line of children's stories." } }),
   ]),
 };

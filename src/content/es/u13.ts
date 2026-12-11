@@ -47,5 +47,13 @@ export const unit: Unit = {
       ["When should the syrup be taken?", "¿Cuándo hay que tomar el jarabe?"], [["Three times a day after meals", "Tres veces al día, después de comer"], ["Once a day before bed", "Una vez al día, antes de dormir"], ["Only with a fever", "Solo con fiebre"]]),
     dlg("dlg-medico", [["A", "Buenos días, doctora. Me duele la garganta desde hace tres días.", "Good morning, doctor. My throat has been hurting for three days."], ["B", "Abra la boca, por favor… Es una infección. Tome este antibiótico y no hable mucho.", "Open your mouth, please… It's an infection. Take this antibiotic and don't talk much."], ["A", "¿Puedo ir a trabajar?", "Can I go to work?"], ["B", "Mejor quédese en casa dos días.", "You'd better stay home for two days."]], 1,
       ["What does the doctor recommend?", "¿Qué recomienda la doctora?"], [["An antibiotic and rest at home", "Un antibiótico y quedarse en casa"], ["Going to work normally", "Ir a trabajar normalmente"], ["Drinking cold water", "Beber agua fría"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-dolor", "el dolor", "m", "los dolores", "the pain / the ache", ["el color", "el dólar", "el olor"], { note: { en: "'dolor de cabeza' is a headache; 'dolor de muelas', toothache." } }),
+    noun("la-tos", "la tos", "f", "las toses", "the cough", ["la voz", "la tez", "la tostada"], { note: { en: "'tener tos' means to have a cough." } }),
+    noun("la-pastilla", "la pastilla", "f", "las pastillas", "the pill / the tablet", ["la pasta", "la pantalla", "la papilla"]),
+    noun("el-resfriado", "el resfriado", "m", "los resfriados", "the cold (illness)", ["el refresco", "el refrigerio", "el refugio"], { accept: [{ text: "el resfrío" }], note: { en: "Much of Latin America also says 'el resfrío'; 'estoy resfriado' means I have a cold." } }),
+    word("enfermo", "adj", "enfermo", "sick / ill", ["enfermero", "enorme", "firme"], { note: { en: "Being ill is a state, so 'estar': 'Estoy enfermo'." } }),
+    sent("tengo-una-cita", "Tengo una cita con el médico a las cuatro.", "I have a doctor's appointment at four.", ["Tengo un cita con el médico a las cuatro.", "Tengo una cita al médico a las cuatro.", "Tengo una cita con el médico en las cuatro."], { note: { en: "'una cita' is an appointment, and also a date." } }),
+    sent("no-se-preocupe", "No se preocupe, no es nada grave.", "Don't worry, it's nothing serious. (formal)", ["No se preocupa, no es nada grave.", "No te preocupe, no es nada grave.", "No se preocupe, es nada grave."], { register: "formal" }),
   ]),
 };
