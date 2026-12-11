@@ -53,16 +53,16 @@ export const unit: Unit = {
     phrase("no-es-para-tanto", "No es para tanto.", "It's not that big a deal.", ["No es para tan.", "No es tanto para.", "No está para tanto."]),
     phrase("ya-veremos", "Ya veremos.", "We'll see.", ["Ya vemos.", "Ya veremos de.", "Ya veamos."], { note: { en: "Often a polite way of not committing." } }),
     phrase("que-va", "¡Qué va!", "Not at all! (firm denial)", ["¡Que vaya!", "¡Qué van!", "¡Qué voy!"], { note: { en: "Mostly Spain and the Caribbean." } }),
-    // ── Accent & word tips: three voices (2026-12-11) ────────
+    // ── Accent & word tips: three countries (2026-12-11) ─────
     pat("pat-region-coloquial", "¡Órale! · ¡Dale! · ¡Vale!", "everyday slang (regional tips)", "es-g-region-coloquial",
       ["Slang is the most local part of Spanish: agreeing is '¡Órale!' in Mexico, '¡Dale!' in Argentina and '¡Vale!' in Spain.", "Mismo sentido, otro país."],
       [["¡Órale!", "¡Dale!", "¡Vale!"], ["la chamba", "el laburo", "el curro"]], [["OK!", "México · Argentina · España"], ["job (slang)", "México · Argentina · España"]],
       ["An Argentine friend says 'Mañana tengo laburo'. What does she have tomorrow?", "Una amiga argentina dice «Mañana tengo laburo». ¿Qué tiene mañana?"], ["trabajo", "una fiesta", "un examen"]),
     lis("lis-region-mx", "¿Qué onda? El sábado fuimos a comer tacos con unos cuates y estuvo padrísimo.", "What's up? On Saturday we went for tacos with some friends and it was great.",
-      ["Where did they go?", "¿Adónde fueron?"], [["To eat tacos", "A comer tacos"], ["To the cinema", "Al cine"], ["To a barbecue", "A un asado"]], { accent: "MX", note: { en: "Mexico: 'los cuates' are friends and 'padrísimo' means great." } }),
+      ["Where did they go?", "¿Adónde fueron?"], [["To eat tacos", "A comer tacos"], ["To the cinema", "Al cine"], ["To a barbecue", "A un asado"]], { note: { en: "Mexico: 'los cuates' are friends and 'padrísimo' means great." } }),
     lis("lis-region-ar", "Che, el finde fuimos a un asado con los chicos y la pasamos bárbaro.", "Hey, at the weekend we went to a barbecue with the gang and had a great time.",
-      ["How was the weekend?", "¿Cómo fue el fin de semana?"], [["Great", "Genial"], ["Boring", "Aburrido"], ["Rainy", "Con lluvia"]], { accent: "AR", note: { en: "Argentina: 'che' calls someone's attention, and 'la pasamos bárbaro' means we had a great time." } }),
+      ["How was the weekend?", "¿Cómo fue el fin de semana?"], [["Great", "Genial"], ["Boring", "Aburrido"], ["Rainy", "Con lluvia"]], { note: { en: "Argentina: 'che' calls someone's attention, and 'la pasamos bárbaro' means we had a great time." } }),
     lis("lis-region-es", "Oye, el finde quedamos con unos colegas para tomar unas cañas y lo pasamos genial.", "Hey, at the weekend we met up with some mates for a few beers and had a great time.",
-      ["What did they drink?", "¿Qué tomaron?"], [["Beer", "Cerveza"], ["Coffee", "Café"], ["Juice", "Jugo"]], { accent: "ES", note: { en: "Spain: 'quedar' is to meet up, 'los colegas' are mates and 'una caña' is a small beer." } }),
+      ["What did they drink?", "¿Qué tomaron?"], [["Beer", "Cerveza"], ["Coffee", "Café"], ["Juice", "Jugo"]], { note: { en: "Spain: 'quedar' is to meet up, 'los colegas' are mates and 'una caña' is a small beer." } }),
   ]),
 };

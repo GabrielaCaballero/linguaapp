@@ -15,7 +15,6 @@ import { TableExercise } from "./Table";
 import { WordHints } from "./WordHints";
 import { PatternTable } from "./PatternTable";
 import { AudioHelp, SilentTip } from "./AudioHelp";
-import { AccentLabel } from "./RegionTips";
 
 export type Submit = (r: { verdict: Verdict; check?: CheckResult; text?: string; picked?: number; hinted?: boolean; dontKnow?: boolean; cells?: CellResult[]; choice?: { picked: string; answer: string } }) => void;
 
@@ -354,8 +353,6 @@ function StemBox({ t, children }: { t: Dict; children: ReactNode }) {
 export function QuestionStem({ item, base, t, canListen, onNoAudio }: { item: Item; base: BaseLang; t: Dict; canListen: boolean; onNoAudio?: () => void }) {
   if (item.turns?.length)
     return (
-      <>
-      <AccentLabel item={item} t={t} />
       <div className="turns">
         {item.turns.map((x, k) => (
           <div key={k} className={`turn ${x.who}`}>
@@ -366,13 +363,11 @@ export function QuestionStem({ item, base, t, canListen, onNoAudio }: { item: It
           </div>
         ))}
       </div>
-      </>
     );
   if (item.type === "listening")
     // Without audio (no voice, or "Can't listen now") the text is shown instead.
     return canListen ? (
       <>
-        <AccentLabel item={item} t={t} />
         <div className="listen-row">
           <Speaker text={item.spoken} lang={item.lang} big label={t.listen} auto />
           <SlowSpeaker text={item.spoken} lang={item.lang} t={t} />
@@ -380,10 +375,7 @@ export function QuestionStem({ item, base, t, canListen, onNoAudio }: { item: It
         <NoAudio t={t} onNoAudio={onNoAudio} />
       </>
     ) : (
-      <>
-        <AccentLabel item={item} t={t} />
-        <p className="title" style={{ margin: 0 }}><WordHints text={item.target} lang={item.lang} base={base} /></p>
-      </>
+      <p className="title" style={{ margin: 0 }}><WordHints text={item.target} lang={item.lang} base={base} /></p>
     );
   if (item.pattern)
     return (

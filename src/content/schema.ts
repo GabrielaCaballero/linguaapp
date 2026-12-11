@@ -7,8 +7,8 @@ export type BaseLang = "es" | "en";
 export type Cefr = "A0" | "A1.1" | "A1.2" | "A2" | "B1" | "B2" | "C1" | "C2"; // B2 added 2026-11-13, C1 2026-11-22, C2 2026-11-23 (decisions.md)
 export type Register = "formal" | "informal";
 export type Region = "DE" | "AT" | "CH" | "S-DE" | "IT" | "CH-IT" | "BR" | "PT" | "MX" | "AR" | "ES";
-/** Regions a course's `accent` and Spanish tips may use (decisions.md 2026-12-11). */
-export const ACCENT_REGIONS: Partial<Record<TargetLang, Region[]>> = { es: ["MX", "AR", "ES"] };
+/** Regions a course's `variants` may use, where the course restricts them (decisions.md 2026-12-11). */
+export const VARIANT_REGIONS: Partial<Record<TargetLang, Region[]>> = { es: ["MX", "AR", "ES"] };
 /** Text in every base language. Both keys REQUIRED. */
 export type Glossed = Record<BaseLang, string>;
 /** Text written separately per base language (not translated). Either key optional. */
@@ -89,10 +89,6 @@ export interface Item {
    *  as a standard answer (decisions.md 2026-11-21). */
   variants?: { region: Region; text: string; note?: PerBase; dialect?: true }[];
   register?: Register;        // only when it matters (tu/Lei, du/Sie)
-  /** Who speaks a dialogue or listening text (Spanish): its recording uses that region's voice
-   *  (scripts/tts/voices.json "es-AR"…) and the screen labels it ("🇦🇷 Buenos Aires"). Unset:
-   *  the course's neutral voice. */
-  accent?: Region;
   pos?: "noun" | "verb" | "adj" | "adv" | "prep" | "pron" | "num" | "phrase" | "other";
   gender?: "m" | "f" | "n";   // nouns
   plural?: string;            // full plural with article: "die Mütter", "le madri"

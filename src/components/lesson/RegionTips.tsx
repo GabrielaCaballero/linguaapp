@@ -15,19 +15,6 @@ const TIP_REGIONS: { region: Region; badge: string; tag: string; label: (t: Dict
   { region: "ES", badge: "ES", tag: "es-ES", label: (t) => t.inSpain },
 ];
 
-/** Where the speaker of a Spanish dialogue or listening text is from (content `accent`). */
-const ACCENT_LABEL: Partial<Record<Region, string>> = { MX: "🇲🇽 Ciudad de México", AR: "🇦🇷 Buenos Aires", ES: "🇪🇸 Madrid" };
-
-/** "🇦🇷 Buenos Aires": shown above a dialogue or listening text recorded with a regional voice. */
-export function AccentLabel({ item, t }: { item: Item; t: Dict }) {
-  const label = item.accent && ACCENT_LABEL[item.accent];
-  if (!label) return null;
-  return (
-    <div className="accent-label muted" title={t.accentFrom}>
-      {label}
-    </div>
-  );
-}
 
 /**
  * "CH · In Switzerland: Grüezi" — the regional forms of a word or phrase (content `variants`).

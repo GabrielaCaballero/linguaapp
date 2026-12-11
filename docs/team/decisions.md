@@ -512,29 +512,22 @@ Format: date · who · decision · why
   The new regional colloquialisms (¿Qué onda?, vale, ¡Dale!, guay, ¡Qué rollo!, la plata) are
   marked by region in their notes and need a native speaker's check with the rest.
 
-## 2026-12-11 · Spanish: regional voices and "Accent & word tips"
+## 2026-12-11 · Spanish: "Accent & word tips" (text only); regional voices dropped
 
-- **One neutral model, regional speakers.** Words, phrases and core sentences keep the neutral
-  Latin-American voice (es-US-Chirp3-HD-Aoede). Dialogues and listening texts name their speaker's
-  region with a new optional item field `accent` (MX, AR, ES; `ACCENT_REGIONS` in schema.ts),
-  set in `src/content/es/regional.ts`: none in A0–A1.1, 2 in A1.2, 5 of 6 in A2, all from B1.
-  Each region was picked to fit the text's own words (coche, ayuntamiento → Spain; ahorita,
-  carro → Mexico). The screen labels them ("🇦🇷 Buenos Aires").
-- **Audio.** Clips are still keyed by text alone, so the app needs no change to play them:
-  `npm run audio:collect` marks regional texts, and `generate.mjs` records them with voices.json's
-  `es-MX` / `es-AR` / `es-ES` voice. index.json lists those clips' voices so a changed voice is
-  re-recorded. A line that is also a neutral item ("¡Claro que sí!") keeps the neutral voice.
-  `generate <lang>` now limits a run to one language.
-- **Limit:** Google has no Mexican or Argentine voice. Mexico and Argentina use other es-US
-  (Latin-American) speakers, so the Rioplatense sh-sound isn't heard; only Spain's voice
-  (es-ES-Chirp3-HD-Kore) has a truly different accent. The labels describe the speaker and the
-  wording, which is regional. Swap in real recordings or a future es-AR voice in voices.json.
+- **Regional voices were tried and dropped.** Dialogues and listening texts briefly had speakers
+  from Mexico, Argentina and Spain, with on-screen labels ("🇦🇷 Buenos Aires"). Google has no Mexican
+  or Argentine voice (only es-US and es-ES), so two of the three "accents" were just other
+  Latin-American voices. Owner: "if we have no native accent then not worth having it". Every clip
+  is back in the one neutral voice (es-US-Chirp3-HD-Aoede), and the `accent` field, labels and
+  per-region voices are gone. Revisit with native recordings or a provider that has es-MX and es-AR
+  voices.
 - **Tips, recognition only.** Four "Tips" cards with pattern items: words (A2, u10), tú/vos/
   vosotros (B1, u14), sounds: seseo/[θ], Rioplatense [ʃ], aspirated s (B2, u20), slang (C1, u28).
-  Plus 5 new words with regional `variants` (carro/auto/coche…), variants on existing items, and a
-  capstone of three regional listening texts in u28. Standard regional words are accepted as
-  answers; voseo and vosotros are `dialect` variants (shown, never accepted), so learners still
-  answer with tú and ustedes. RegionTips shows MX, AR and ES like CH and PT.
-- `tests/evals/content/regions.eval.ts`: accents only on dialogues/listening and only valid
-  regions, a voice for every accent used, valid variant regions, voseo/vosotros only as dialect
-  variants, and the gradual introduction.
+  Plus 5 new words with regional `variants` (carro/auto/coche…), variants on existing items
+  (`src/content/es/regional.ts`), and three short texts in u28 showing how a weekend is told in
+  each country. Standard regional words are accepted as answers; voseo and vosotros are `dialect`
+  variants (shown, never accepted), so learners still answer with tú and ustedes. RegionTips shows
+  MX, AR and ES like CH and PT; `VARIANT_REGIONS` in schema.ts lists the allowed regions.
+- `tests/evals/content/regions.eval.ts`: valid variant regions, and voseo/vosotros only as dialect
+  variants.
+- `node scripts/tts/generate.mjs generate <lang>` limits a run to one language.

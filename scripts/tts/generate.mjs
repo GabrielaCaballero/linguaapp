@@ -7,10 +7,6 @@
 //   npm run audio:generate            every clip in the voice from voices.json → public/audio/<lang>/
 //   node scripts/tts/generate.mjs generate es   only one language
 //
-// Texts with a `region` (Spanish dialogues and listening, content `accent`) use voices.json's
-// "<lang>-<region>" voice. index.json records those clips' voice, so a clip whose voice changed is
-// made again.
-//
 // The Google key comes from GOOGLE_TTS_API_KEY or the file .env.tts.local (git-ignored). It is
 // used only here; the app plays plain mp3 files and never sees it. Existing clips are skipped, so
 // re-running after a content change only makes the new ones.
@@ -115,11 +111,7 @@ async function generate() {
   for (const lang of Object.keys(all)) {
     if (only && lang !== only) continue;
     const voice = voices[lang];
-    const voiceOf = (x) => (x.region && voices[`${lang}-${x.region}`]) || voice;
     const dir = path.join(ROOT, "public/audio", lang);
-    const indexFile = path.join(dir, "index.json");
-    const before = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, "utf8")) : {};
-    const recordedWith = (key) => before.voices?.[key] ?? before.voice ?? voice;
     fs.mkdirSync(dir, { recursive: true });
     let made = 0;
     let kept = 0;
@@ -130,12 +122,12 @@ async function generate() {
       Array.from({ length: 2 }, async () => {
         for (let x = queue.shift(); x; x = queue.shift()) {
           const f = path.join(dir, `${x.key}.mp3`);
-          if (fs.existsSync(f) && recordedWith(x.key) === voiceOf(x)) {
+          if (fs.existsSync(f)) {
             kept++;
             continue;
           }
           try {
-            fs.writeFileSync(f, await synth(key, x.text, voiceOf(x)));
+            fs.writeFileSync(f, await synth(key, x.text, voice));
             made++;
             await sleep(400);
             if (made % 50 === 0) console.log(`${lang}: ${made} made…`);
@@ -147,8 +139,7 @@ async function generate() {
     );
     // The app reads this list to know which texts have a recording (others use the phone's voice).
     const have = all[lang].map((x) => x.key).filter((k) => fs.existsSync(path.join(dir, `${k}.mp3`)));
-    const regional = Object.fromEntries(all[lang].filter((x) => voiceOf(x) !== voice && have.includes(x.key)).map((x) => [x.key, voiceOf(x)]));
-    fs.writeFileSync(indexFile, JSON.stringify({ voice, keys: have, ...(Object.keys(regional).length ? { voices: regional } : {}) }) + "\n");
+    fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify({ voice, keys: have }) + "\n");
     console.log(`${lang}: ${made} new, ${kept} kept, ${failed.length} failed, ${have.length}/${all[lang].length} available (${voice})`);
     for (const f of failed.slice(0, 10)) console.log("  ✗", f);
   }
