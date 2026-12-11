@@ -41,5 +41,17 @@ export const unit: Unit = {
       ["What is predicted for autumn if inflation continues?", "¿Qué se prevé para el otoño si sigue la inflación?"], [["Consumption will fall", "Caerá el consumo"], ["Growth will double", "Se duplicará el crecimiento"], ["Wages will rise", "Subirán los salarios"]]),
     dlg("dlg-hipoteca", [["A", "Estamos pensando en pedir un préstamo para comprar el piso.", "We're thinking of taking out a loan to buy the apartment."], ["B", "Por mucho que suban los alquileres, yo esperaría a que bajen los tipos de interés.", "However much rents go up, I'd wait for interest rates to fall."], ["A", "Ya, pero de esperar mucho, los precios también subirán.", "Sure, but if we wait too long, prices will go up too."]], 1,
       ["What does B advise?", "¿Qué aconseja B?"], [["Wait for interest rates to fall", "Esperar a que bajen los tipos"], ["Buy immediately", "Comprar inmediatamente"], ["Keep renting forever", "Alquilar para siempre"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("los-impuestos", "los impuestos", "m", "los impuestos", "taxes", ["los supuestos", "los puestos", "los presupuestos"], { note: { en: "'pagar impuestos' means to pay taxes." } }),
+    noun("el-ahorro", "el ahorro", "m", "los ahorros", "saving / savings", ["el ahorcado", "el ahogo", "el arroyo"]),
+    noun("el-salario", "el salario", "m", "los salarios", "the wage / the salary", ["el salero", "el sanatorio", "el sábado"], { note: { en: "'el salario mínimo' is the minimum wage." } }),
+    noun("la-crisis", "la crisis", "f", "las crisis", "the crisis", ["la crítica", "la caries", "el crisol"], { note: { en: "Same form in the plural: 'las crisis'." } }),
+    word("gastar", "verb", "gastar", "to spend (money)", ["ganar", "gestar", "castigar"], { note: { en: "'gastar en' + thing: 'Gasto mucho en comida'." } }),
+    word("subir", "verb", "subir", "to go up / to rise", ["sufrir", "sumir", "bajar"], { note: { en: "Its opposite is 'bajar'; 'la subida' is the rise." } }),
+    sent("por-mas-que-trabaje", "Por más que trabaje, no llego a fin de mes.", "However hard I work, I can't make ends meet.", ["Por más que trabajaría, no llego a fin de mes.", "Por más que trabajaré, no llego a fin de mes.", "Por mucho más que trabaje, no llego a fin de mes."]),
+    sent("pese-a-que", "Pese a que los precios han bajado, las ventas no mejoran.", "Although prices have fallen, sales aren't improving.", ["Pese que los precios han bajado, las ventas no mejoran.", "Pese a los precios han bajado, las ventas no mejoran.", "Pese a que los precios han bajado, las ventas no mejoren."]),
+    sent("un-pais-cuya-economia", "Es un país cuya economía depende del turismo.", "It's a country whose economy depends on tourism.", ["Es un país cuyo economía depende del turismo.", "Es un país que su economía depende del turismo.", "Es un país cuya economía dependen del turismo."]),
+    sent("de-ser-necesario", "De ser necesario, pediremos un préstamo.", "If necessary, we'll take out a loan.", ["De es necesario, pediremos un préstamo.", "De ser necesario, pediríamos un préstamo ayer.", "Del ser necesario, pediremos un préstamo."]),
+    phrase("costar-un-ojo", "costar un ojo de la cara", "to cost an arm and a leg", ["costar un ojo del cara", "costar una cara de ojo", "costar un ojos de la cara"], { note: { en: "Literally 'to cost an eye from your face'." } }),
   ]),
 };

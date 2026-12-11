@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, phrase, sent, pat, word, lis, dlg } from "./b";
+import { buildEs, noun, word, phrase, sent, pat, lis, dlg } from "./b";
 
 export const unit: Unit = {
   id: "es-u28",
@@ -39,5 +39,19 @@ export const unit: Unit = {
       ["What does the speaker really think of the meeting?", "¿Qué opina realmente de la reunión?"], [["It was a waste of time", "Fue una pérdida de tiempo"], ["It was very productive", "Fue muy productiva"], ["It was too short", "Fue demasiado corta"]]),
     dlg("dlg-ironia", [["A", "¿Y lo de tu jefe? ¿Al final te subió el sueldo?", "And the thing with your boss? Did he give you a raise in the end?"], ["B", "Sí, claro. Me subió el sueldo y me regaló un coche.", "Oh sure. He raised my salary and gave me a car."], ["A", "Ya, ya… O sea, que no.", "Yeah, right… So, no."]], 1,
       ["What does B mean?", "¿Qué quiere decir B?"], [["The boss didn't give a raise", "El jefe no le subió el sueldo"], ["B got a car", "B recibió un coche"], ["B got a big raise", "B tuvo una gran subida"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    word("pues", "other", "pues", "well / so (marker)", ["puesto", "pies", "pus"], { note: { en: "Often starts an answer: 'Pues no sé'." } }),
+    word("bueno-marcador", "other", "bueno", "well / OK (marker)", ["buena", "bien", "bono"], { note: { en: "As a marker it accepts or changes the topic: 'Bueno, vamos'." } }),
+    word("o-sea", "other", "o sea", "I mean / so you're saying", ["o sé", "o seas", "o ser"], { note: { en: "Very common in speech; avoid it in formal writing." } }),
+    word("anda", "other", "¡anda!", "wow! / come on!", ["¡anta!", "¡andas!", "¡nada!"], { note: { en: "Surprise or encouragement, depending on the tone; mostly Spain." } }),
+    noun("la-ironia", "la ironía", "f", "las ironías", "irony", ["la ira", "la armonía", "la iniciativa"]),
+    noun("el-malentendido", "el malentendido", "m", "los malentendidos", "the misunderstanding", ["el entendido", "el malestar", "el mal entendimiento"]),
+    noun("el-matiz", "el matiz", "m", "los matices", "the nuance", ["el maíz", "el mástil", "la nariz"], { note: { en: "Plural 'los matices': z becomes c before e." } }),
+    sent("si-claro-y-yo", "Sí, claro, y yo soy el rey de España.", "Yeah, right, and I'm the King of Spain.", ["Sí, claro, y yo estoy el rey de España.", "Sí, claro, y yo soy rey el de España.", "Sí, claro, y yo soy la rey de España."], { note: { en: "An obvious exaggeration signals disbelief." } }),
+    sent("lo-de-la-mudanza", "¿Qué pasó con lo de la mudanza?", "What happened with the move?", ["¿Qué pasó con el de la mudanza?", "¿Qué pasó con lo cual la mudanza?", "¿Qué pasó con lo de la mudanza mañana?"]),
+    sent("ese-libro-ya-lo-he-leido", "Ese libro ya lo he leído.", "I've already read that book.", ["Ese libro ya he leído lo.", "Ese libro ya la he leído.", "Ese libro ya le lo he leído."], { note: { en: "Object first, so the pronoun 'lo' repeats it." } }),
+    phrase("no-es-para-tanto", "No es para tanto.", "It's not that big a deal.", ["No es para tan.", "No es tanto para.", "No está para tanto."]),
+    phrase("ya-veremos", "Ya veremos.", "We'll see.", ["Ya vemos.", "Ya veremos de.", "Ya veamos."], { note: { en: "Often a polite way of not committing." } }),
+    phrase("que-va", "¡Qué va!", "Not at all! (firm denial)", ["¡Que vaya!", "¡Qué van!", "¡Qué voy!"], { note: { en: "Mostly Spain and the Caribbean." } }),
   ]),
 };

@@ -41,5 +41,17 @@ export const unit: Unit = {
       ["What is one condition for the discount?", "¿Cuál es una condición para el descuento?"], [["A minimum order of 1,000 units", "Un pedido mínimo de mil unidades"], ["Payment in advance", "Pago por adelantado"], ["A three-year contract", "Un contrato de tres años"]]),
     dlg("dlg-negociacion", [["A", "Quisiera proponerle una alternativa: ampliamos el plazo y ustedes mantienen el precio.", "I'd like to propose an alternative: we extend the deadline and you keep the price."], ["B", "Podríamos aceptarlo, a menos que el retraso supere los dos meses.", "We could accept that, unless the delay exceeds two months."], ["A", "De acuerdo. Lo dejamos por escrito en el contrato.", "Agreed. We'll put it in writing in the contract."]], 1,
       ["What is B's limit?", "¿Cuál es el límite de B?"], [["A delay of no more than two months", "Un retraso de no más de dos meses"], ["A lower price", "Un precio más bajo"], ["A new contract", "Un contrato nuevo"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-presupuesto", "el presupuesto", "m", "los presupuestos", "the budget / the quote", ["el supuesto", "el impuesto", "el puesto"], { note: { en: "From a supplier it's a quote: 'pedir un presupuesto'." } }),
+    noun("el-descuento", "el descuento", "m", "los descuentos", "the discount", ["el descubrimiento", "el cuento", "el desconcierto"]),
+    noun("la-oferta", "la oferta", "f", "las ofertas", "the offer", ["la ofrenda", "la puerta", "la alerta"], { note: { en: "'estar de oferta' means to be on special offer." } }),
+    noun("el-proveedor", "el proveedor", "m", "los proveedores", "the supplier", ["el provecho", "el previsor", "el promotor"]),
+    word("negociar", "verb", "negociar", "to negotiate", ["negar", "necesitar", "notificar"]),
+    word("rebajar", "verb", "rebajar", "to lower / to reduce (a price)", ["rebotar", "trabajar", "rebanar"], { note: { en: "'las rebajas' are the sales." } }),
+    sent("con-tal-de-que", "Aceptamos, con tal de que el pago se haga en treinta días.", "We accept, provided payment is made within thirty days.", ["Aceptamos, con tal de que el pago se hace en treinta días.", "Aceptamos, con tal el pago se haga en treinta días.", "Aceptamos, con tal de que el pago se hará en treinta días."], { note: { en: "'con tal de que' always takes the subjunctive." } }),
+    sent("quisiera-proponerle", "Quisiera proponerle otra fecha.", "I'd like to suggest another date to you. (formal)", ["Quería proponerte otra fecha, señor.", "Quisiera proponer le otra fecha.", "Quisiera proponerle otra fecha ayer."], { register: "formal" }),
+    sent("la-reduccion-de-costos", "Se propone la reducción de los costos de transporte.", "A reduction in transport costs is proposed.", ["Se proponen la reducción de los costos de transporte.", "Se propone el reducir de los costos de transporte de.", "Se propone la reducimiento de los costos de transporte."], { accept: [{ text: "Se propone la reducción de los costes de transporte." }], note: { en: "'costos' in Latin America, 'costes' in Spain." } }),
+    phrase("en-principio", "en principio", "in principle", ["por principio", "en principios", "a principio"], { note: { en: "'al principio' means at the beginning." } }),
+    phrase("trato-hecho", "¡Trato hecho!", "It's a deal!", ["¡Hecho trato!", "¡Trato hacido!", "¡Trata hecho!"]),
   ]),
 };

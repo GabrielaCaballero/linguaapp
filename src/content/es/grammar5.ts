@@ -155,4 +155,13 @@ export const grammar5: GrammarPoint[] = [
     table: { head: ["literario", "llano"], rows: [["la novela que escribiera", "la novela que había escrito"], ["el cargo que ocupara", "el cargo que ocupó"]] },
     ex: [["Visitamos la casa donde naciera la poeta.", "We visited the house where the poet had been born."], ["El edificio, que diseñara un arquitecto local, será demolido.", "The building, which a local architect had designed, will be demolished."]],
   }),
+  // ── added 2026-12-11 ──
+  card({
+    id: "es-g-gerundio", cefr: "C1",
+    t: ["Using the gerund well", "Usos del gerundio"],
+    s: ["Gerund = manner or simultaneous action; not for a later result, not as an adjective.", "Modo o simultaneidad; nunca posterioridad ni como adjetivo."],
+    r: ["In careful writing the gerund expresses how something is done ('Llegó corriendo') or an action at the same time or just before ('Saliendo de casa, vi a Pablo'). Style guides reject it for a later consequence ('Chocó, muriendo días después') and as an adjective ('una caja conteniendo libros'): use 'y murió' or 'que contiene'.", "Evitar el gerundio de posterioridad y el gerundio adjetivo."],
+    table: { head: ["incorrecto", "correcto"], rows: [["una ley regulando…", "una ley que regula…"], ["Cayó, rompiéndose el brazo.", "Cayó y se rompió el brazo."]] },
+    ex: [["Resolvió el problema hablando con todos.", "She solved the problem by talking to everyone."], ["Se aprobó una norma que regula el alquiler.", "A rule regulating rent was passed."]],
+  }),
 ];

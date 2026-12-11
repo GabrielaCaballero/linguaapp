@@ -496,3 +496,18 @@ Format: date · who · decision · why
   and the flag.
 - The "nothing used before it's taught" eval still covers Spanish units 1–6 only; widening it
   needs row meanings on the A1.2–A2 card tables and some reordering.
+
+## 2026-12-11 · Spanish course deepened to it/de depth
+
+- Units 4–30 now have 27–30 items each (843 items A0–C1; it 817, de 915, both including bridge
+  items, which Spanish leaves out as decided). Most additions are words, phrases and sentences.
+- 11 sound items (it 11, de 10): r/rr, ñ, vowels, seseo, silent h, soft d, g before e/i, gue/gui,
+  b = v, j, and written stress (hablo/habló).
+- 9 more grammar cards, 93 in all: double negatives, estar + gerund, comparatives, stress and
+  written accents, pronouns after prepositions (A1.2–A2); desde hace and estaba + gerund (B1);
+  accidental se (B2); using the gerund well (C1).
+- Usage notes on 488 items (it 313, de 298). Notes for items written before this pass live in
+  `src/content/es/notes.ts`, keyed by item id; `buildEs()` adds them to items without their own.
+- Same caveat as before: all AI-written and self-reviewed; audit hashes pinned on that basis.
+  The new regional colloquialisms (¿Qué onda?, vale, ¡Dale!, guay, ¡Qué rollo!, la plata) are
+  marked by region in their notes and need a native speaker's check with the rest.

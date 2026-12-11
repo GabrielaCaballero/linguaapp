@@ -41,5 +41,17 @@ export const unit: Unit = {
       ["Where does the story take place?", "¿Dónde transcurre el relato?"], [["In the author's childhood village", "En el pueblo de la infancia de la autora"], ["In a big city", "En una gran ciudad"], ["Abroad", "En el extranjero"]]),
     dlg("dlg-club-lectura", [["A", "¿Qué te pareció el final de la novela?", "What did you think of the novel's ending?"], ["B", "Abierto, pero digan lo que digan los críticos, a mí me convenció.", "Open, but whatever the critics say, it convinced me."], ["A", "A mí también. Esa última metáfora no la olvidaré.", "Me too. I won't forget that last metaphor."]], 1,
       ["What does B think of the ending?", "¿Qué opina B del final?"], [["B liked it, whatever the critics say", "Le convenció, digan lo que digan"], ["B found it too closed", "Le pareció demasiado cerrado"], ["B agrees with the critics", "Está de acuerdo con los críticos"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-poema", "el poema", "m", "los poemas", "the poem", ["la poesía", "el poeta", "el problema"], { note: { en: "Masculine despite the -a: 'el poema'." } }),
+    noun("el-personaje", "el personaje", "m", "los personajes", "the character (in a story)", ["el personal", "el pasaje", "la persona"], { note: { en: "Always masculine, even for a female character." } }),
+    noun("la-trama", "la trama", "f", "las tramas", "the plot", ["la trampa", "el drama", "la rama"]),
+    noun("el-verso", "el verso", "m", "los versos", "the line (of a poem) / verse", ["el reverso", "el beso", "el universo"]),
+    word("narrar", "verb", "narrar", "to narrate", ["marrar", "nadar", "nombrar"]),
+    sent("sea-como-sea", "Sea como sea, el final es inolvidable.", "Be that as it may, the ending is unforgettable.", ["Es como es, el final es inolvidable.", "Sea como será, el final es inolvidable.", "Sea que sea, el final es inolvidable."]),
+    sent("vayas-donde-vayas", "Vayas donde vayas, llévate un buen libro.", "Wherever you go, take a good book with you. (informal)", ["Vas donde vas, llévate un buen libro.", "Vayas donde irás, llévate un buen libro.", "Vayas donde vayas, llevas un buen libro ayer."], { register: "informal" }),
+    sent("la-novela-que-escribiera", "La novela que escribiera en el exilio no se publicó hasta 1975.", "The novel she had written in exile wasn't published until 1975.", ["La novela que escribirá en el exilio no se publicó hasta 1975.", "La novela quien escribiera en el exilio no se publicó hasta 1975.", "La novela que escribiera en el exilio no se publica hasta 1975 ayer."], { spoken: "La novela que escribiera en el exilio no se publicó hasta mil novecientos setenta y cinco.", accept: [{ text: "La novela que había escrito en el exilio no se publicó hasta 1975." }] }),
+    phrase("a-quien-corresponda", "A quien corresponda:", "To whom it may concern:", ["A quien corresponde de:", "Al quien corresponda:", "A quienes correspondan de:"], { note: { en: "Formal opening of a letter to an unknown reader." } }),
+    phrase("dicho-y-hecho", "Dicho y hecho.", "No sooner said than done.", ["Dicho y hacido.", "Decir y hecho.", "Hecho y dicho es."]),
+    phrase("en-un-lugar-de-la-mancha", "En un lugar de la Mancha…", "In a village of La Mancha… (opening of Don Quixote)", ["En un lugar del Mancha…", "En lugar de la Mancha…", "En una lugar de la Mancha…"], { note: { en: "The most famous first line in Spanish literature, by Cervantes (1605)." } }),
   ]),
 };

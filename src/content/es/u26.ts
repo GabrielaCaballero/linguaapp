@@ -42,5 +42,17 @@ export const unit: Unit = {
       ["What will happen next?", "¿Qué pasará ahora?"], [["Coalition negotiations", "Negociaciones para una coalición"], ["New elections immediately", "Nuevas elecciones inmediatamente"], ["One party will govern alone", "Un partido gobernará solo"]]),
     dlg("dlg-politica", [["A", "¿Has visto que el ministro ha dimitido?", "Have you seen that the minister has resigned?"], ["B", "Sí. Habrá tenido presiones del partido.", "Yes. He must have been under pressure from the party."], ["A", "Puede ser, aunque oficialmente dice que es por motivos personales.", "Maybe, although officially he says it's for personal reasons."]], 1,
       ["What does B suppose?", "¿Qué supone B?"], [["The party pressured him", "El partido lo presionó"], ["He was ill", "Estaba enfermo"], ["He wants a new job", "Quiere otro trabajo"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("la-campana-electoral", "la campaña", "f", "las campañas", "the campaign", ["la campana", "la compañía", "la cabaña"], { note: { en: "Without the tilde, 'la campana' is a bell." } }),
+    noun("el-voto", "el voto", "m", "los votos", "the vote", ["el veto", "el bote", "el vuelo"]),
+    noun("la-mayoria", "la mayoría", "f", "las mayorías", "the majority", ["la mayor", "la alcaldía", "la mejoría"], { note: { en: "'la mayoría absoluta' is an absolute majority." } }),
+    noun("la-ley", "la ley", "f", "las leyes", "the law", ["el rey", "la ley de", "la grey"]),
+    word("gobernar", "verb", "gobernar", "to govern", ["gobierno", "gobernador", "gozar"], { note: { en: "e → ie: 'gobierna'." } }),
+    word("apoyar", "verb", "apoyar", "to support / to back", ["apoderar", "apagar", "aportar"]),
+    sent("busco-a-alguien", "Busco a alguien que sepa de leyes.", "I'm looking for someone who knows about law.", ["Busco a alguien que sabe de leyes.", "Busco alguien quien sepa de leyes.", "Busco a alguien que sabrá de leyes ayer."], { note: { en: "Someone who may not exist yet: subjunctive 'sepa'." } }),
+    sent("no-hay-nadie-que", "No hay nadie que entienda esta reforma.", "There's nobody who understands this reform.", ["No hay nadie que entiende esta reforma.", "No hay alguien que entienda esta reforma.", "No hay nadie quien entienda esta reforma."]),
+    sent("se-habra-equivocado", "Se habrá equivocado de fecha.", "He must have got the date wrong.", ["Se había equivocado de fecha mañana.", "Se habrá equivocada de fecha.", "Habrá se equivocado de fecha."], { note: { en: "The future perfect guesses about the recent past." } }),
+    phrase("a-mi-juicio", "a mi juicio", "in my judgement", ["en mi juicio de", "a mis juicios", "por mi juicio"], { note: { en: "A formal alternative to 'en mi opinión'." } }),
+    phrase("de-hecho", "de hecho", "in fact / actually", ["de hechos", "en hecho", "del hecho"], { note: { en: "Not 'actualmente', which means currently." } }),
   ]),
 };
