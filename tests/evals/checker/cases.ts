@@ -376,4 +376,34 @@ const pt: Case[] = [
   { id: "pt-33", item: W("pt", "Ele nos viu ontem."), input: "Ele nos viu ontem.", verdict: "correct", tag: "nos = pronoun, not em + os" },
 ];
 
-export const CASES: Case[] = [...it, ...de, ...pt];
+// Spanish (Latin-American, decisions.md 2026-12-09): the same rules as Portuguese — a missing
+// accent or tilde is "almost" (with the meaning note when the bare form is another word), endings
+// are grammar, al/del must be contracted, usted/tú is a register error.
+const es: Case[] = [
+  { id: "es-01", item: I("es-u01-hola"), input: "hola", verdict: "correct", tag: "Spanish exact" },
+  { id: "es-02", item: I("es-u01-como-te-llamas"), input: "Como te llamas", verdict: "almost", reason: "accent-meaning", tag: "¿cómo? without accent, no ¿ ?" },
+  { id: "es-03", item: I("es-u01-como-te-llamas"), input: "cómo te llamas?", verdict: "correct", tag: "¿ is optional" },
+  { id: "es-04", item: I("es-u01-adios"), input: "adios", verdict: "almost", reason: "accent", tag: "missing accent" },
+  { id: "es-05", item: I("es-u01-hasta-manana"), input: "hasta manana", verdict: "almost", reason: "accent", tag: "missing tilde" },
+  { id: "es-06", item: I("es-u03-el-ano"), input: "el ano", verdict: "almost", reason: "accent-meaning", tag: "año/ano: the tilde changes the word" },
+  { id: "es-07", item: I("es-u01-si"), input: "si", verdict: "almost", reason: "accent-meaning", tag: "sí/si" },
+  { id: "es-08", item: I("es-u05-esta-es"), input: "Está es mi madre.", verdict: "wrong", reason: "known-error", feedback: true, tag: "esta/está known error" },
+  { id: "es-09", item: I("es-u02-hablas-espanol"), input: "¿Hablo español?", verdict: "wrong", tag: "hablo/hablas: verb ending is grammar" },
+  { id: "es-10", item: I("es-u02-vivo-en"), input: "Vive en Chicago.", verdict: "wrong", tag: "vivo/vive: verb ending is grammar" },
+  { id: "es-11", item: W("es", "los hermanos", { pos: "noun", gender: "m" }), input: "los hermano", verdict: "wrong", tag: "plural ending is grammar" },
+  { id: "es-12", item: W("es", "Voy al banco."), input: "Voy a el banco.", verdict: "wrong", reason: "contraction", wantHas: "al", tag: "a + el = al" },
+  { id: "es-13", item: W("es", "El hotel está cerca del banco."), input: "El hotel está cerca de el banco.", verdict: "wrong", reason: "contraction", wantHas: "del", tag: "de + el = del" },
+  { id: "es-14", item: I("es-u01-como-se-llama"), input: "¿Cómo te llamas usted?", verdict: "wrong", tag: "te with usted" },
+  { id: "es-15", item: I("es-u01-como-esta-usted"), input: "¿Cómo estás?", verdict: "wrong", reason: "register", tag: "tú for usted" },
+  { id: "es-16", item: I("es-u04-el-agua"), input: "la agua", verdict: "wrong", reason: "known-error", feedback: true, tag: "el agua (feminine with el)" },
+  { id: "es-17", item: I("es-u02-pero"), input: "perro", verdict: "wrong", tag: "pero/perro minimal pair" },
+  { id: "es-18", item: I("es-u06-la-farmacia"), input: "la farmacai", verdict: "almost", reason: "typo", tag: "typo on a content word" },
+  { id: "es-19", item: I("es-u04-el-jugo"), input: "el zumo", verdict: "correct", tag: "Spain's word accepted" },
+  { id: "es-20", item: I("es-u03-tengo-anos"), input: "Soy veinticinco años.", verdict: "wrong", reason: "known-error", feedback: true, tag: "age with ser" },
+  { id: "es-21", item: I("es-u05-la-hermana"), input: "el hermano", verdict: "wrong", tag: "hermano/hermana is another word" },
+  { id: "es-22", item: I("es-u04-el-pan"), input: "pan", verdict: "wrong", reason: "article-missing", tag: "missing article" },
+  { id: "es-23", item: I("es-u01-tu"), input: "tu", verdict: "almost", reason: "accent-meaning", tag: "tú/tu" },
+  { id: "es-24", item: I("es-u06-donde-esta-el-bano"), input: "Donde esta el bano", verdict: "almost", tag: "all accents and tilde missing" },
+];
+
+export const CASES: Case[] = [...it, ...de, ...pt, ...es];

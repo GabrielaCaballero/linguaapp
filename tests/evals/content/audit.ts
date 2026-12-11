@@ -49,4 +49,8 @@ export const AUDITOR = "QA lead (eval phase), 2026-11-12";
 // (grammatical trapassato) → «sono»; gender-neutral glosses in it-u17-come-se, it-u17-lis-insegnante,
 // it-u20-mi-ha-chiesto-se; neutral Spanish in it-u24-essere-al-verde / br-al-verde («peso», «plata»).
 // ~40 new items in units 1, 3–9, 11, 12, 16, 17, 20–22, 24.
+// 2026-12-09 · Spanish course started (units 1–6, A0–A1.1, and a 36-item A0–B2 placement bank): every
+// es-* item read against the same rubric by its author agent before pinning (fixed then: distractors
+// that were forms of the target, «Por nada», «mejicano»-style accepted spellings). Not yet reviewed by a
+// native speaker: re-read and re-pin after that review.
 export const FAILS: Record<string, Finding> = {};

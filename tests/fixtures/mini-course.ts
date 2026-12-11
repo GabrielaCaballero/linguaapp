@@ -126,4 +126,4 @@ export const deCourse: CoursePack = {
 };
 
 const empty = (lang: TargetLang): CoursePack => ({ lang, version: "0", units: [], placement: [], lexicon: { closedClass: [], minimalPairs: [] } });
-export const fixtureCourses: Record<TargetLang, CoursePack> = { it: itCourse, de: deCourse, en: empty("en"), fr: empty("fr"), pt: empty("pt") };
+export const fixtureCourses: Record<TargetLang, CoursePack> = { it: itCourse, de: deCourse, en: empty("en"), fr: empty("fr"), pt: empty("pt"), es: empty("es") };

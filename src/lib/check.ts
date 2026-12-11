@@ -217,7 +217,9 @@ const PT_CONTRACTIONS: Record<string, string> = {
   deste: "de este", desta: "de esta", desse: "de esse", dessa: "de essa", daquele: "de aquele", daquela: "de aquela",
   neste: "em este", nesta: "em esta", nesse: "em esse", nessa: "em essa", naquele: "em aquele", naquela: "em aquela",
   disso: "de isso", nisso: "em isso", disto: "de isto", daquilo: "de aquilo", "àquele": "a aquele", "àquela": "a aquela",
-};
+};// Spanish has two: a + el → al, de + el → del ("a el" / "de el" typed in full is wrong, as in Italian).
+const ES_CONTRACTIONS: Record<string, string> = { al: "a el", del: "de el" };
+
 const DE_CONTRACTIONS: Record<string, string> = {
   im: "in dem", ins: "in das", am: "an dem", ans: "an das", zum: "zu dem", zur: "zu der",
   beim: "bei dem", vom: "von dem",
@@ -271,6 +273,12 @@ function compareToken(got: string, want: string, lang: TargetLang, lex: Lexicon,
     const key = (x: string) => [stripMarks(x), x].join("|");
     return { v: "almost", reason: PT_ACCENT_MEANING.has(key(w)) || PT_ACCENT_MEANING.has(key(g)) ? "accent-meaning" : "accent" };
   }
+  // Spanish: same rule. A missing accent or tilde (esta, cafe, ano) is "almost"; when the bare form
+  // is another word (si/sí, tu/tú, el/él, esta/está, ano/año) the note says it changes the meaning.
+  if (lang === "es" && stripMarks(g) === stripMarks(w) && (g === stripMarks(g) || w === stripMarks(w))) {
+    const key = (x: string) => [stripMarks(x), x].join("|");
+    return { v: "almost", reason: ES_ACCENT_MEANING.has(key(w)) || ES_ACCENT_MEANING.has(key(g)) ? "accent-meaning" : "accent" };
+  }
   if (isMinimalPair(bareTok(g), bareTok(w), lex)) return { v: "wrong", reason: "minimal-pair" };
   // "dov e" for "dov'è": the apostrophe dropped, the elided token otherwise right
   if (lang === "it" && want.endsWith("'") && g === w.slice(0, -1)) return { v: "almost", reason: "elision" };
@@ -303,6 +311,8 @@ function compareToken(got: string, want: string, lang: TargetLang, lex: Lexicon,
   if (lang === "pt" && genderSwap(stripMarks(g), stripMarks(w))) return { v: "almost", reason: "gender" };
   // Portuguese verb and noun endings (falo/fala/falam, falei/falou, livro/livros) are grammar, never a typo.
   if (lang === "pt" && ptEndingOnly(stripMarks(g), stripMarks(w))) return { v: "wrong", reason: "wrong" };
+  // Spanish verb and noun endings (hablo/habla/hablas, vivo/vives, libro/libros) are grammar, never a typo.
+  if (lang === "es" && endingOnlyIn(ES_ENDINGS, stripMarks(g), stripMarks(w))) return { v: "wrong", reason: "wrong" };
   const base = lang === "de" ? deFold(w) : stripMarks(w);
   const len = [...bareTok(w)].length;
   // Phone typing (owner, 2026-11-22: "still too strict"): one slip from 4 letters, two from 8;
@@ -358,9 +368,25 @@ function genderSwap(g: string, w: string): boolean {
   return g.replace(PT_GENDERED, "$1_$3") === w.replace(PT_GENDERED, "$1_$3");
 }
 function ptEndingOnly(g: string, w: string): boolean {
+  return endingOnlyIn(PT_ENDINGS, g, w);
+}
+// Spanish endings, accents stripped, longest first (the stem must keep ≥ 3 letters).
+const ES_ENDINGS = [
+  "ariamos", "eriamos", "iriamos", "ieramos", "abamos", "aramos", "iendo", "ieron", "arian", "erian", "irian",
+  "ando", "aban", "aron", "amos", "emos", "imos", "aste", "iste", "aria", "eria", "iria",
+  "ado", "ido", "ada", "ida", "aba", "ian", "ar", "er", "ir", "as", "es", "an", "en", "ia", "io", "is",
+  "o", "a", "e", "s", "n",
+];
+const ES_ACCENT_MEANING = new Set([
+  "si|sí", "tu|tú", "el|él", "mi|mí", "te|té", "se|sé", "de|dé", "mas|más", "esta|está", "este|esté", "estas|estás",
+  "como|cómo", "que|qué", "donde|dónde", "cuando|cuándo", "quien|quién", "cuanto|cuánto", "cual|cuál",
+  "ano|año", "anos|años", "pena|peña", "una|uña", "cana|caña", "papa|papá", "hablo|habló", "llamo|llamó",
+]);
+/** Same stem (≥ 3 letters), different non-empty ending from `endings`. */
+function endingOnlyIn(endings: string[], g: string, w: string): boolean {
   if (g === w) return false;
   const split = (s: string) => {
-    for (const e of PT_ENDINGS) if (s.length - e.length >= 3 && s.endsWith(e)) return [s.slice(0, -e.length), e] as const;
+    for (const e of endings) if (s.length - e.length >= 3 && s.endsWith(e)) return [s.slice(0, -e.length), e] as const;
     return [s, ""] as const;
   };
   const [sg, eg] = split(g);
@@ -454,14 +480,14 @@ export function check(input: string, item: Item, opts: CheckOptions): CheckResul
     }
 
     // Contractions: uncontracted form typed
-    const table = lang === "it" ? IT_CONTRACTIONS : lang === "fr" ? FR_CONTRACTIONS : lang === "de" ? DE_CONTRACTIONS : lang === "pt" ? PT_CONTRACTIONS : {};
+    const table = lang === "it" ? IT_CONTRACTIONS : lang === "fr" ? FR_CONTRACTIONS : lang === "de" ? DE_CONTRACTIONS : lang === "pt" ? PT_CONTRACTIONS : lang === "es" ? ES_CONTRACTIONS : {};
     const expandedWant = expand(wantToks, table);
     if (expandedWant.length !== wantToks.length && gotToks.length === expandedWant.length) {
       const r = compareSeq(gotToks, expandedWant, lang, lex, item);
       if (r && r.verdict === "correct") {
         const contracted = wantToks.find((t) => table[t.toLowerCase()]) ?? "";
         const res: CheckResult =
-          lang === "it" || lang === "fr" || lang === "pt"
+          lang === "it" || lang === "fr" || lang === "pt" || lang === "es"
             ? { verdict: "wrong", reason: "contraction", score: 0, detail: { got: table[contracted.toLowerCase()], want: contracted } }
             : { verdict: "almost", reason: "contraction", score: SCORE.contraction!, detail: { got: table[contracted.toLowerCase()], want: contracted } };
         if (!best || best.verdict === "wrong") best = res;
@@ -521,6 +547,7 @@ const INFORMAL: Record<TargetLang, string[]> = {
   fr: ["tu", "toi", "ton", "ta", "tes", "te", "t'"],
   en: [],
   pt: ["você", "vocês", "tu", "contigo"],
+  es: ["tú", "tu", "te", "ti", "contigo", "eres", "estás", "tienes", "hablas", "vives", "llamas"],
 };
 const FORMAL: Record<TargetLang, string[]> = {
   de: ["Sie", "Ihnen", "Ihr", "Ihre"],
@@ -529,6 +556,8 @@ const FORMAL: Record<TargetLang, string[]> = {
   en: [],
   // Brazilian "você" is the everyday "you"; formal is "o senhor / a senhora".
   pt: ["senhor", "senhora", "senhores", "senhoras"],
+  // Latin-American "ustedes" is the everyday plural (formal and informal), so only "usted" marks it.
+  es: ["usted"],
 };
 const IT_SPANISH_SPELLING: Record<string, string> = { chao: "ciao", mucho: "molto", gracias: "grazie", bueno: "buono", buena: "buona" };
 
@@ -540,13 +569,13 @@ function registerMismatch(answer: string, item: Item): { got: string; want: stri
   const lang = item.lang;
   if (item.register === "formal") {
     const hit = got.find((g) => INFORMAL[lang].includes(g.toLowerCase()) && !want.some((w) => w.toLowerCase() === g.toLowerCase()));
-    if (hit) return { got: hit, want: { de: "Sie", it: "Lei", fr: "vous", en: "you", pt: "o senhor / a senhora" }[lang] };
+    if (hit) return { got: hit, want: { de: "Sie", it: "Lei", fr: "vous", en: "you", pt: "o senhor / a senhora", es: "usted" }[lang] };
   } else {
     // Capitalised pronouns compare case-sensitively (German "sie" = she/they, Italian "lei" = she,
     // "le" = the); lowercase verb forms (sta, parla, scusi) compare case-insensitively.
     const same = (f: string, g: string) => (f[0] === f[0].toLowerCase() ? f === g.toLowerCase() : f === g);
     const hit = got.find((g) => FORMAL[lang].some((f) => same(f, g)) && !want.some((w) => w.toLowerCase() === g.toLowerCase()));
-    if (hit) return { got: hit, want: { de: "du", it: "tu", fr: "tu", en: "you", pt: "você" }[lang] };
+    if (hit) return { got: hit, want: { de: "du", it: "tu", fr: "tu", en: "you", pt: "você", es: "tú" }[lang] };
   }
   return null;
 }

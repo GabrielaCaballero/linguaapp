@@ -109,7 +109,7 @@ function validate(pack: CoursePack, opts: { strictPlacement: boolean; bands?: re
 }
 
 describe("fixture course packs", () => {
-  // en/fr/pt fixtures are empty placeholders (the engine tests only use it/de).
+  // en/fr/pt/es fixtures are empty placeholders (the engine tests only use it/de).
   for (const pack of Object.values(fixtureCourses).filter((x) => x.units.length > 0)) {
     it(`${pack.lang} fixture is valid`, () => expect(validate(pack, { strictPlacement: true, bands: FIXTURE_BANDS })).toEqual([]));
   }
@@ -129,6 +129,16 @@ describe("real course packs (@/content)", () => {
       expect(problems, problems.slice(0, 40).join("\n")).toEqual([]);
     });
     it(`${lang}: has at least one unit with items`, () => expect(pack.units.some((u) => u.items.length > 0)).toBe(true));
+  }
+  // Spanish is being written (decisions.md 2026-12-09): every rule applies; its placement bank
+  // covers A0–C1.
+  const es = real.es;
+  it("es: pack exists", () => expect(es).toBeTruthy());
+  if (es) {
+    it("es: follows every content rule", () => {
+      const problems = validate(es, { strictPlacement: true, bands: BANDS });
+      expect(problems, problems.slice(0, 40).join("\n")).toEqual([]);
+    });
   }
   it("ids are unique across languages", () => {
     const all = Object.values(real).flatMap((p) => p!.units.flatMap((u) => u.items.map((i) => i.id)));

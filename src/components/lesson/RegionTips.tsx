@@ -6,11 +6,15 @@ import { per } from "@/lib/content";
 import { getDB } from "@/lib/store";
 
 /** Regions shown as tips: Swiss German forms on the German course, European Portuguese forms on
- *  the (Brazilian) Portuguese one. */
+ *  the (Brazilian) Portuguese one, and Mexican, Argentine and Spain forms on the Spanish one. */
 const TIP_REGIONS: { region: Region; badge: string; tag: string; label: (t: Dict) => string }[] = [
   { region: "CH", badge: "CH", tag: "de-CH", label: (t) => t.inSwitzerland },
   { region: "PT", badge: "PT", tag: "pt-PT", label: (t) => t.inPortugal },
+  { region: "MX", badge: "MX", tag: "es-MX", label: (t) => t.inMexico },
+  { region: "AR", badge: "AR", tag: "es-AR", label: (t) => t.inArgentina },
+  { region: "ES", badge: "ES", tag: "es-ES", label: (t) => t.inSpain },
 ];
+
 
 /**
  * "CH · In Switzerland: Grüezi" — the regional forms of a word or phrase (content `variants`).

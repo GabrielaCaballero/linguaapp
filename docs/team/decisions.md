@@ -455,3 +455,79 @@ Format: date · who · decision · why
   "Let it rest a week?" under the correction.
 - Next (brainstorm with owner): isolate the specific mistake (spelling, ending, article, word
   order, wrong word), retry with another sentence of the same rule, and a "your weak spots" view.
+
+## 2026-12-09 · Spanish course started (hidden)
+
+- New target language `es`: neutral Latin-American Spanish (tú and ustedes, no vosotros; Spain's
+  words accepted where they differ: zumo, todo recto), for English speakers. Explained in English
+  only (`LANG_INFO.es.bases = ["en"]`), the mirror of the English course, which is explained in
+  Spanish only (2026-11-22). No Spanish-speaker explanation of Spanish. Items still carry both
+  glosses (the contract): `gloss.es` restates the Spanish (pack helper `src/content/es/b.ts`).
+- Hidden (`available: false`) until the course is longer and a native speaker has reviewed it.
+  Units 1–6 (A0–A1.1: greetings and tú/usted, origins and regular -ar/-ir verbs, numbers and age
+  with tener, café and articles/plurals/querer, family and possessives, places with estar/hay and
+  ser vs estar), 175 items, 12 grammar cards, 36 placement items A0–B2 (C1 joins with C1 units).
+  Audit hashes pinned after the author agent's own item-by-item read; re-pin after native review.
+- App for Spanish: checker treats a missing accent or ñ as "almost" (with the meaning note for
+  si/sí, tu/tú, el/él, esta/está, ano/año…), verb and plural endings as grammar, "a el"/"de el" as
+  a contraction error, tú forms for usted as a register error; article drill el/la/los/las;
+  accent keys á é í ó ú ñ ü ¿ ¡. Goal multiplier en→es 1.0 (FSI category I, like Italian).
+  Speech locale es-MX; recorded voice es-US-Chirp3-HD-Aoede (audio not generated yet).
+- Flag: Spain's red-yellow-red as the colours learners recognise for "Spanish" (Mexico's tricolour
+  without the eagle would look Italian). Owner may prefer another.
+- Evals: Spanish joins the strict content test, the "nothing used before it's taught" eval (units
+  1–6) and the checker table (24 cases). Checks about levels a course hasn't reached yet (A2+ "I
+  know my level", course top above A1) wait until it has units there (`reaches()` in
+  tests/evals/lib/langs.ts).
+
+## 2026-12-10 · Spanish course to C1 (still hidden)
+
+- Units 7–30 added in the it/de layout: 7–9 A1.2, 10–12 A2, 13–18 B1, 19–24 B2, 25–30 C1, 14–24
+  items each (618 items in all), with 72 more grammar cards (84 in all). Spanish-specific order:
+  the simple future comes at B2 (u20, with the future of probability), after "ir a" (A2) and the
+  conditional (B1). The B2 unit on colloquial speech marks regional items (¡Qué padre! Mexico,
+  chévere Caribbean/Colombia, "Estoy hecho polvo" Spain) in their notes.
+- Placement: 6 C1 items (es-p-37–42, b 3.0–3.6), 42 in all; the strict content test now checks
+  Spanish across every band A0–C1.
+- Still hidden (`available: false`). Every item is AI-written and self-reviewed only; audit
+  hashes pinned on that basis. Before release a native speaker should review, first: the
+  subjunctive and conditional items (B1–C1), the idioms and the regional choices (boleto/billete,
+  papa/patata, camión/colectivo, ahorita), the literary -ra and future-subjunctive cards (C1),
+  and the flag.
+- The "nothing used before it's taught" eval still covers Spanish units 1–6 only; widening it
+  needs row meanings on the A1.2–A2 card tables and some reordering.
+
+## 2026-12-11 · Spanish course deepened to it/de depth
+
+- Units 4–30 now have 27–30 items each (843 items A0–C1; it 817, de 915, both including bridge
+  items, which Spanish leaves out as decided). Most additions are words, phrases and sentences.
+- 11 sound items (it 11, de 10): r/rr, ñ, vowels, seseo, silent h, soft d, g before e/i, gue/gui,
+  b = v, j, and written stress (hablo/habló).
+- 9 more grammar cards, 93 in all: double negatives, estar + gerund, comparatives, stress and
+  written accents, pronouns after prepositions (A1.2–A2); desde hace and estaba + gerund (B1);
+  accidental se (B2); using the gerund well (C1).
+- Usage notes on 488 items (it 313, de 298). Notes for items written before this pass live in
+  `src/content/es/notes.ts`, keyed by item id; `buildEs()` adds them to items without their own.
+- Same caveat as before: all AI-written and self-reviewed; audit hashes pinned on that basis.
+  The new regional colloquialisms (¿Qué onda?, vale, ¡Dale!, guay, ¡Qué rollo!, la plata) are
+  marked by region in their notes and need a native speaker's check with the rest.
+
+## 2026-12-11 · Spanish: "Accent & word tips" (text only); regional voices dropped
+
+- **Regional voices were tried and dropped.** Dialogues and listening texts briefly had speakers
+  from Mexico, Argentina and Spain, with on-screen labels ("🇦🇷 Buenos Aires"). Google has no Mexican
+  or Argentine voice (only es-US and es-ES), so two of the three "accents" were just other
+  Latin-American voices. Owner: "if we have no native accent then not worth having it". Every clip
+  is back in the one neutral voice (es-US-Chirp3-HD-Aoede), and the `accent` field, labels and
+  per-region voices are gone. Revisit with native recordings or a provider that has es-MX and es-AR
+  voices.
+- **Tips, recognition only.** Four "Tips" cards with pattern items: words (A2, u10), tú/vos/
+  vosotros (B1, u14), sounds: seseo/[θ], Rioplatense [ʃ], aspirated s (B2, u20), slang (C1, u28).
+  Plus 5 new words with regional `variants` (carro/auto/coche…), variants on existing items
+  (`src/content/es/regional.ts`), and three short texts in u28 showing how a weekend is told in
+  each country. Standard regional words are accepted as answers; voseo and vosotros are `dialect`
+  variants (shown, never accepted), so learners still answer with tú and ustedes. RegionTips shows
+  MX, AR and ES like CH and PT; `VARIANT_REGIONS` in schema.ts lists the allowed regions.
+- `tests/evals/content/regions.eval.ts`: valid variant regions, and voseo/vosotros only as dialect
+  variants.
+- `node scripts/tts/generate.mjs generate <lang>` limits a run to one language.

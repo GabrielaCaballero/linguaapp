@@ -1,0 +1,167 @@
+import type { GrammarPoint } from "../schema";
+import { card } from "./card";
+
+// Grammar points for Spanish units 25–30 (C1).
+export const grammar5: GrammarPoint[] = [
+  // ── u25 ──
+  card({
+    id: "es-g-condicionales-c1", cefr: "C1",
+    t: ["Conditions beyond si", "Condicionales sin «si»"],
+    s: ["en caso de que · a menos que · siempre que · con tal de que + subjunctive.", "en caso de que, a menos que, siempre que, con tal de que + subjuntivo."],
+    r: ["These conjunctions always take the subjunctive. 'en caso de que' (in case), 'a menos que' (unless), 'siempre que' and 'con tal de que' (provided that). After a past or conditional main verb, use the imperfect subjunctive.", "Siempre con subjuntivo; tras pasado o condicional, imperfecto."],
+    table: { head: ["conjunción", "ejemplo"], rows: [["en caso de que", "en caso de que llueva"], ["a menos que", "a menos que bajen el precio"], ["siempre que", "siempre que paguen a tiempo"], ["con tal de que", "con tal de que firmen hoy"]] },
+    ex: [["Aceptaremos, siempre que se respeten los plazos.", "We'll accept, provided the deadlines are met."], ["No firmaré a menos que cambien esa cláusula.", "I won't sign unless they change that clause."]],
+    p: ["'siempre que' + indicative means 'whenever'; with the subjunctive it means 'provided that'.", "«siempre que» + indicativo = cada vez que; + subjuntivo = condición."],
+  }),
+  card({
+    id: "es-g-nominal", cefr: "C1",
+    t: ["Nominal style", "Estilo nominal"],
+    s: ["Verb → noun: reducir → la reducción; aumentar → el aumento.", "reducir → la reducción; aumentar → el aumento."],
+    r: ["Formal Spanish (reports, negotiations, the press) often turns verbs into nouns to sound objective: 'Proponemos reducir costes' becomes 'Proponemos la reducción de costes'. Common endings are -ción, -miento, -o and -a.", "Los textos formales prefieren sustantivos: -ción, -miento."],
+    table: { head: ["verbo", "sustantivo"], rows: [["reducir", "la reducción"], ["aumentar", "el aumento"], ["firmar", "la firma"], ["cumplir", "el cumplimiento"], ["pagar", "el pago"]] },
+    ex: [["Se acordó la ampliación del plazo.", "An extension of the deadline was agreed."], ["El cumplimiento del contrato es obligatorio.", "Compliance with the contract is mandatory."]],
+  }),
+  card({
+    id: "es-g-cortesia", cefr: "C1",
+    t: ["Softening: quisiera, quería, me permito", "Atenuación y cortesía"],
+    s: ["quisiera / querría · quería (polite imperfect) · ¿Le importaría…?", "quisiera, quería, ¿le importaría…?"],
+    r: ["To soften a request or a disagreement, Spanish moves the verb away from the present: 'Quisiera' (imperfect subjunctive) and the polite imperfect 'Quería pedirle…' are more tactful than 'Quiero'. Formulas like '¿Le importaría…?' and 'Me permito sugerir…' do the same job.", "Alejar el verbo del presente suaviza la petición."],
+    table: { head: ["directo", "atenuado"], rows: [["Quiero hablar con usted.", "Quisiera hablar con usted."], ["Vengo a pedirle algo.", "Venía a pedirle algo."], ["No estoy de acuerdo.", "No estoy del todo de acuerdo."]] },
+    ex: [["Quisiera comentarle un par de cosas.", "I'd like to mention a couple of things to you."], ["¿Le importaría enviarme el borrador?", "Would you mind sending me the draft?"]],
+  }),
+  // ── u26 ──
+  card({
+    id: "es-g-subj-relativo", cefr: "C1",
+    t: ["Subjunctive in relative clauses", "Subjuntivo en oraciones de relativo"],
+    s: ["Known antecedent → indicative; unknown or non-existent → subjunctive.", "Antecedente conocido: indicativo; desconocido o inexistente: subjuntivo."],
+    r: ["If the person or thing described is known to exist, use the indicative: 'Tengo un asesor que habla ruso'. If it's hypothetical, sought or denied, use the subjunctive: 'Busco un asesor que hable ruso', 'No hay nadie que lo sepa'.", "Lo buscado, hipotético o negado va en subjuntivo."],
+    table: { head: ["indicativo", "subjuntivo"], rows: [["Conozco a alguien que sabe.", "¿Hay alguien que sepa?"], ["Tengo un piso que es barato.", "Busco un piso que sea barato."], ["Hay gente que vota.", "No hay nadie que vote."]] },
+    ex: [["Necesitamos un candidato que convenza a los jóvenes.", "We need a candidate who will win over young people."], ["No hay ningún partido que defienda esa idea.", "There's no party that defends that idea."]],
+  }),
+  card({
+    id: "es-g-el-hecho-de-que", cefr: "C1",
+    t: ["el hecho de que, que + subjunctive as subject", "«El hecho de que» + subjuntivo"],
+    s: ["El hecho de que / Que + subjunctive at the start of a sentence: a known fact under evaluation.", "«El hecho de que» o «que» al principio de la frase + subjuntivo."],
+    r: ["When a clause that starts with 'que' or 'el hecho de que' is the subject and is being evaluated, it usually takes the subjunctive, even if the fact is true: 'Que haya ganado no significa nada'.", "Un hecho valorado como sujeto suele ir en subjuntivo."],
+    table: { head: ["estructura", "ejemplo"], rows: [["El hecho de que…", "El hecho de que mienta es grave."], ["Que…", "Que no votes me parece mal."], ["No es que…", "No es que no quiera."]] },
+    ex: [["El hecho de que la participación haya bajado preocupa al Gobierno.", "The fact that turnout has fallen worries the government."], ["No es que no me interese la política, es que no tengo tiempo.", "It's not that I'm not interested in politics; I just don't have time."]],
+  }),
+  card({
+    id: "es-g-futuro-perfecto", cefr: "C1",
+    t: ["The future perfect and past probability", "Futuro compuesto"],
+    s: ["habré, habrás, habrá, habremos, habrán + participle.", "habré + participio."],
+    r: ["It says what will have happened by a certain point: 'Para 2030 habrán cambiado la ley'. Like the simple future, it also guesses, here about the recent past: '¿Por qué no ha venido? Se habrá dormido' (he must have overslept).", "Acción terminada antes de un momento futuro, o suposición sobre el pasado."],
+    table: { head: ["", "haber", "participio"], rows: [["yo", "habré", "terminado"], ["tú", "habrás", "visto"], ["él / ella", "habrá", "salido"], ["nosotros", "habremos", "votado"], ["ellos", "habrán", "cambiado"]] },
+    ex: [["Para el lunes ya habrán contado todos los votos.", "By Monday they will have counted all the votes."], ["No contesta; se habrá quedado sin batería.", "She's not answering; her battery must have died."]],
+  }),
+  // ── u27 ──
+  card({
+    id: "es-g-participio-absoluto", cefr: "C1",
+    t: ["Absolute participle clauses", "Participio absoluto"],
+    s: ["Participle + noun, then the main clause: Terminada la reunión, salimos.", "Participio + sustantivo: «Terminada la reunión, …»."],
+    r: ["A participle that agrees with its noun can open a sentence to mean 'once … had been done': 'Analizados los datos, se redactaron las conclusiones'. It belongs to formal and academic writing.", "Equivale a «una vez que…»; propio del registro formal."],
+    table: { head: ["absoluto", "equivale a"], rows: [["Terminada la clase,", "Cuando terminó la clase,"], ["Dicho esto,", "Una vez dicho esto,"], ["Firmados los papeles,", "Cuando se firmaron,"]] },
+    ex: [["Dicho esto, pasemos a las conclusiones.", "That said, let's move on to the conclusions."], ["Una vez revisados los datos, se publicará el informe.", "Once the data have been reviewed, the report will be published."]],
+  }),
+  card({
+    id: "es-g-conectores-c1", cefr: "C1",
+    t: ["Academic connectors", "Conectores académicos"],
+    s: ["en consecuencia · cabe destacar · en lo que respecta a · dicho de otro modo.", "en consecuencia, cabe destacar, en lo que respecta a."],
+    r: ["Academic Spanish relies on connectors that introduce a topic ('en lo que respecta a'), highlight ('cabe destacar que'), conclude ('en consecuencia', 'así pues') and reformulate ('dicho de otro modo'). They make the structure of the argument explicit.", "Introducir, destacar, concluir y reformular en textos académicos."],
+    table: { head: ["función", "conector"], rows: [["introducir", "en lo que respecta a"], ["destacar", "cabe destacar que"], ["concluir", "en consecuencia"], ["reformular", "dicho de otro modo"], ["ejemplificar", "a modo de ejemplo"]] },
+    ex: [["Cabe destacar que la muestra era pequeña.", "It should be noted that the sample was small."], ["En consecuencia, los resultados no son concluyentes.", "Consequently, the results are not conclusive."]],
+  }),
+  card({
+    id: "es-g-impersonal-academico", cefr: "C1",
+    t: ["Impersonal academic style", "Estilo impersonal académico"],
+    s: ["se + verb · cabe + infinitive · plural of modesty: analizamos.", "se analiza, cabe señalar, analizamos."],
+    r: ["Academic writing avoids 'yo'. It prefers 'se' ('se observa que'), 'cabe' + infinitive ('cabe señalar') and the plural of modesty ('en este trabajo analizamos'). Avoid colloquial words and contractions of thought like 'o sea'.", "Sin «yo»: «se», «cabe» + infinitivo o plural de modestia."],
+    table: { head: ["personal", "impersonal"], rows: [["Yo creo que…", "Se considera que…"], ["Quiero decir que…", "Cabe señalar que…"], ["He analizado…", "Hemos analizado…"]] },
+    ex: [["Se observa una clara tendencia al alza.", "A clear upward trend can be observed."], ["En este artículo analizamos tres casos.", "In this article we analyse three cases."]],
+  }),
+  // ── u28 ──
+  card({
+    id: "es-g-marcadores", cefr: "C1",
+    t: ["Conversational markers", "Marcadores conversacionales"],
+    s: ["pues · bueno · vamos · o sea · es que · anda.", "pues, bueno, vamos, o sea, es que."],
+    r: ["Spoken Spanish is full of small words that manage the conversation: 'bueno' (well, OK), 'pues' (well, so), 'o sea' (I mean), 'es que' (the thing is), 'vamos' (I mean, let's face it). Their tone often carries irony or politeness.", "Organizan la conversación y matizan el tono."],
+    table: { head: ["marcador", "uso"], rows: [["bueno", "aceptar, cambiar de tema"], ["pues", "empezar una respuesta"], ["o sea", "reformular"], ["es que", "justificarse"], ["vamos", "resumir con énfasis"]] },
+    ex: [["—¿Vienes? —Es que tengo muchísimo trabajo.", "“Are you coming?” “The thing is, I've got loads of work.”"], ["No es caro; vamos, es carísimo.", "It's not expensive; I mean, it's incredibly expensive."]],
+  }),
+  card({
+    id: "es-g-lo-de", cefr: "C1",
+    t: ["lo de, lo cual", "«lo de» y «lo cual»"],
+    s: ["lo de = the business about / that thing with. lo cual = which (whole idea).", "«lo de» = el asunto de; «lo cual» = lo que (todo lo anterior)."],
+    r: ["'lo de' + noun or infinitive refers to a topic both speakers know: '¿Te enteraste de lo de Marta?'. 'lo cual' (or 'lo que') after a comma refers back to a whole idea: 'Llegó tarde, lo cual me molestó'.", "«lo de» remite a un asunto conocido; «lo cual», a la idea anterior."],
+    table: { head: ["expresión", "ejemplo"], rows: [["lo de + nombre", "¿Sabes lo de Carlos?"], ["lo de + infinitivo", "Lo de mudarnos va en serio."], [", lo cual", "Ganó, lo cual nos sorprendió."]] },
+    ex: [["Lo de ayer fue un malentendido.", "What happened yesterday was a misunderstanding."], ["No contestó, lo cual me pareció raro.", "He didn't answer, which seemed strange to me."]],
+  }),
+  card({
+    id: "es-g-dislocacion", cefr: "C1",
+    t: ["Fronting with a repeated pronoun", "Dislocación con pronombre"],
+    s: ["Object first, then a matching pronoun: El libro, lo compré ayer.", "Objeto delante + pronombre: «El libro, lo compré ayer»."],
+    r: ["To make an object the topic, Spanish moves it to the front and repeats it with a pronoun: 'Ese informe lo escribió Laura'. Without the pronoun it sounds like contrastive focus. This is normal in speech and in many written registers.", "El objeto delante exige un pronombre que lo repita."],
+    table: { head: ["orden neutro", "dislocado"], rows: [["Compré el libro ayer.", "El libro, lo compré ayer."], ["No he visto a tu hermana.", "A tu hermana no la he visto."], ["Ya mandé las fotos.", "Las fotos ya las mandé."]] },
+    ex: [["A ese señor no lo conozco de nada.", "I don't know that man at all."], ["La verdad, eso no te lo puedo decir.", "Honestly, that I can't tell you."]],
+  }),
+  // ── u29 ──
+  card({
+    id: "es-g-concesivas", cefr: "C1",
+    t: ["Concessive clauses: por mucho que, a pesar de que", "Oraciones concesivas"],
+    s: ["por mucho que / por más que + subjunctive · a pesar de que + indicative or subjunctive.", "por mucho que + subjuntivo; a pesar de que + indicativo o subjuntivo."],
+    r: ["'por mucho que' and 'por más que' (however much) usually take the subjunctive. 'a pesar de que' and 'pese a que' work like 'aunque': indicative for an acknowledged fact, subjunctive when the fact is hypothetical or beside the point.", "Como «aunque»: hecho con indicativo, hipótesis con subjuntivo."],
+    table: { head: ["conector", "ejemplo"], rows: [["por mucho que", "Por mucho que suban los precios…"], ["por más que", "Por más que lo intente…"], ["a pesar de que", "A pesar de que creció, …"], ["pese a que", "Pese a que haya crisis, …"]] },
+    ex: [["Por mucho que ahorres, la inflación se come tus ahorros.", "However much you save, inflation eats up your savings."], ["A pesar de que el paro ha bajado, los salarios siguen estancados.", "Although unemployment has fallen, wages remain stagnant."]],
+  }),
+  card({
+    id: "es-g-cuyo", cefr: "C1",
+    t: ["cuyo, cuya: whose", "«cuyo»"],
+    s: ["cuyo agrees with the thing owned: la empresa cuyos beneficios…", "«cuyo» concuerda con lo poseído."],
+    r: ["'cuyo' means 'whose' and agrees in gender and number with the noun that follows, not with the owner: 'el país cuya economía', 'la empresa cuyos directivos'. It's formal; speech often avoids it with 'que' + possessive, which is considered incorrect.", "Concuerda con lo poseído; evitar «que su»."],
+    table: { head: ["poseedor", "cuyo + lo poseído"], rows: [["la empresa", "cuyo director"], ["el banco", "cuya sede"], ["el país", "cuyos ciudadanos"], ["la ciudad", "cuyas calles"]] },
+    ex: [["Es un sector cuya importancia no para de crecer.", "It's a sector whose importance keeps growing."], ["La empresa, cuyos beneficios se duplicaron, anunció despidos.", "The company, whose profits doubled, announced layoffs."]],
+    p: ["Avoid 'el país que su economía…': write 'el país cuya economía…'.", "«cuya economía», no «que su economía»."],
+  }),
+  card({
+    id: "es-g-de-infinitivo", cefr: "C1",
+    t: ["de + infinitive as a condition", "«de» + infinitivo condicional"],
+    s: ["de + infinitive = si…: De saberlo, te lo habría dicho.", "«de» + infinitivo = «si»."],
+    r: ["A compact, slightly formal way to state a condition: 'de + infinitive' replaces 'si' + verb. The simple infinitive refers to present or future ('De seguir así, quebrarán'); 'de haber' + participle refers to the past ('De haberlo sabido, no habría invertido').", "Simple: presente o futuro; compuesto: pasado."],
+    table: { head: ["con «si»", "con «de»"], rows: [["Si sigue así,", "De seguir así,"], ["Si lo hubiera sabido,", "De haberlo sabido,"], ["Si fuera necesario,", "De ser necesario,"]] },
+    ex: [["De seguir así, la empresa tendrá que cerrar.", "If things carry on like this, the company will have to close."], ["De ser necesario, pediremos un préstamo.", "If necessary, we'll take out a loan."]],
+  }),
+  // ── u30 ──
+  card({
+    id: "es-g-reduplicativas", cefr: "C1",
+    t: ["Whatever, whoever: pase lo que pase", "Estructuras reduplicativas"],
+    s: ["subjunctive + lo que / donde / como + same subjunctive: digan lo que digan.", "subjuntivo + relativo + subjuntivo: pase lo que pase."],
+    r: ["Repeating a subjunctive around 'lo que', 'donde', 'como' or 'quien' expresses indifference: 'Pase lo que pase' (whatever happens), 'Sea como sea' (be that as it may), 'Vayas donde vayas' (wherever you go).", "Expresan que el resultado no cambia."],
+    table: { head: ["estructura", "sentido"], rows: [["pase lo que pase", "en cualquier caso"], ["sea como sea", "de cualquier manera"], ["digan lo que digan", "sin importar lo que digan"], ["vayas donde vayas", "en cualquier lugar"]] },
+    ex: [["Pase lo que pase, te apoyaré.", "Whatever happens, I'll support you."], ["Hagas lo que hagas, hazlo bien.", "Whatever you do, do it well."]],
+  }),
+  card({
+    id: "es-g-futuro-subjuntivo", cefr: "C1",
+    t: ["The future subjunctive in set phrases", "El futuro de subjuntivo"],
+    s: ["Almost extinct: lives on in laws and sayings: sea cual fuere, a quien corresponda… (fuere, hubiere).", "Arcaico: leyes y refranes: «fuere», «hubiere»."],
+    r: ["The future subjunctive (-re: fuere, hubiere, viniere) has disappeared from speech but survives in legal texts ('el que hubiere cometido…') and proverbs: 'Adonde fueres, haz lo que vieres'. Recognise it; in your own writing use the present subjunctive instead.", "Reconocerlo; en la escritura propia, presente de subjuntivo."],
+    table: { head: ["arcaico", "moderno"], rows: [["sea cual fuere", "sea cual sea"], ["si hubiere", "si hubiera"], ["Adonde fueres…", "Adonde vayas…"]] },
+    ex: [["Adonde fueres, haz lo que vieres.", "When in Rome, do as the Romans do."], ["Sea cual fuere la decisión, la respetaremos.", "Whatever the decision may be, we will respect it."]],
+  }),
+  card({
+    id: "es-g-ra-literario", cefr: "C1",
+    t: ["Literary -ra as a past tense", "El «-ra» literario"],
+    s: ["In literary and journalistic prose, -ra can mean 'had done': la casa que construyera su abuelo.", "En la prosa culta, «-ra» = pluscuamperfecto: «que construyera»."],
+    r: ["In literary and journalistic prose, the -ra form sometimes keeps its old meaning of pluperfect indicative: 'el puente que diseñara Calatrava' (that Calatrava had designed). It's a stylistic choice, not a subjunctive; in plain prose use 'había diseñado' or 'diseñó'.", "Uso estilístico; en prosa llana, pretérito o pluscuamperfecto."],
+    table: { head: ["literario", "llano"], rows: [["la novela que escribiera", "la novela que había escrito"], ["el cargo que ocupara", "el cargo que ocupó"]] },
+    ex: [["Visitamos la casa donde naciera la poeta.", "We visited the house where the poet had been born."], ["El edificio, que diseñara un arquitecto local, será demolido.", "The building, which a local architect had designed, will be demolished."]],
+  }),
+  // ── added 2026-12-11 ──
+  card({
+    id: "es-g-gerundio", cefr: "C1",
+    t: ["Using the gerund well", "Usos del gerundio"],
+    s: ["Gerund = manner or simultaneous action; not for a later result, not as an adjective.", "Modo o simultaneidad; nunca posterioridad ni como adjetivo."],
+    r: ["In careful writing the gerund expresses how something is done ('Llegó corriendo') or an action at the same time or just before ('Saliendo de casa, vi a Pablo'). Style guides reject it for a later consequence ('Chocó, muriendo días después') and as an adjective ('una caja conteniendo libros'): use 'y murió' or 'que contiene'.", "Evitar el gerundio de posterioridad y el gerundio adjetivo."],
+    table: { head: ["incorrecto", "correcto"], rows: [["una ley regulando…", "una ley que regula…"], ["Cayó, rompiéndose el brazo.", "Cayó y se rompió el brazo."]] },
+    ex: [["Resolvió el problema hablando con todos.", "She solved the problem by talking to everyone."], ["Se aprobó una norma que regula el alquiler.", "A rule regulating rent was passed."]],
+  }),
+];

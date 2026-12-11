@@ -5,6 +5,7 @@
 //   npm run audio:samples             a few sentences in several voices → public/audio-samples/
 //                                     (open http://localhost:3100/audio-samples/ to listen)
 //   npm run audio:generate            every clip in the voice from voices.json → public/audio/<lang>/
+//   node scripts/tts/generate.mjs generate es   only one language
 //
 // The Google key comes from GOOGLE_TTS_API_KEY or the file .env.tts.local (git-ignored). It is
 // used only here; the app plays plain mp3 files and never sees it. Existing clips are skipped, so
@@ -106,7 +107,9 @@ async function generate() {
   const key = apiKey();
   const voices = JSON.parse(fs.readFileSync(path.join(HERE, "voices.json"), "utf8"));
   const all = texts();
+  const only = process.argv[3];
   for (const lang of Object.keys(all)) {
+    if (only && lang !== only) continue;
     const voice = voices[lang];
     const dir = path.join(ROOT, "public/audio", lang);
     fs.mkdirSync(dir, { recursive: true });

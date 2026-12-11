@@ -1,0 +1,246 @@
+import type { Unit } from "../schema";
+import { buildEs, g, noun, sent } from "./b";
+
+export const unit: Unit = {
+  id: "es-u05",
+  lang: "es",
+  index: 5,
+  cefr: "A1.1",
+  title: { target: "Mi familia", es: "Mi familia", en: "My family" },
+  canDo: [
+    { es: "Puedo presentar a mi familia y decir cómo se llaman.", en: "I can introduce my family and say their names." },
+    { es: "Puedo usar mi, tu y su, en singular y en plural.", en: "I can use mi, tu and su, singular and plural." },
+    { es: "Puedo preguntar si alguien tiene hermanos o hijos.", en: "I can ask whether someone has brothers, sisters or children." },
+  ],
+  icon: "👨‍👩‍👧",
+  items: buildEs(5, "A1.1", [
+    // ── Family words ─────────────────────────────────────────
+    {
+      id: "la-familia", type: "word", pos: "noun", target: "la familia", gender: "f", plural: "las familias",
+      en: "the family",
+      distractors: ["la familiar", "el padre", "la fábrica"],
+      tags: ["family", "noun"],
+    },
+    {
+      id: "la-madre", type: "word", pos: "noun", target: "la madre", gender: "f", plural: "las madres",
+      en: "the mother",
+      accept: [{ text: "la mamá" }],
+      distractors: ["el padre", "la hermana", "la abuela"],
+      note: { en: "At home most people say 'mamá' (mom)." },
+      tags: ["family", "noun"],
+    },
+    {
+      id: "el-padre", type: "word", pos: "noun", target: "el padre", gender: "m", plural: "los padres",
+      en: "the father",
+      accept: [{ text: "el papá" }],
+      distractors: ["la madre", "el hermano", "el abuelo"],
+      note: { en: "'papá' (dad) needs its accent: 'papa' is a potato in Latin America." },
+      tags: ["family", "noun"],
+    },
+    {
+      id: "los-padres", type: "word", pos: "noun", target: "los padres", gender: "m", plural: "los padres",
+      en: "the parents",
+      distractors: ["los parientes", "las madres", "los hermanos"],
+      note: { en: "The masculine plural covers a mixed group: 'los padres' = mother and father. 'los parientes' are relatives, not parents." },
+      tags: ["family", "noun", "false-friend"],
+    },
+    {
+      id: "el-hermano", type: "word", pos: "noun", target: "el hermano", gender: "m", plural: "los hermanos",
+      en: "the brother",
+      distractors: ["la hermana", "el hijo", "el primo"],
+      tags: ["family", "noun"],
+    },
+    {
+      id: "la-hermana", type: "word", pos: "noun", target: "la hermana", gender: "f", plural: "las hermanas",
+      en: "the sister",
+      distractors: ["el hermano", "la hija", "la prima"],
+      note: { en: "'los hermanos' can mean brothers, or brothers and sisters." },
+      tags: ["family", "noun"],
+    },
+    {
+      id: "el-hijo", type: "word", pos: "noun", target: "el hijo", gender: "m", plural: "los hijos",
+      en: "the son",
+      distractors: ["la hija", "el hermano", "el higo"],
+      note: { en: "'los hijos' = sons, or children (sons and daughters)." },
+      tags: ["family", "noun"],
+    },
+    {
+      id: "la-hija", type: "word", pos: "noun", target: "la hija", gender: "f", plural: "las hijas",
+      en: "the daughter",
+      distractors: ["el hijo", "la hermana", "la hoja"],
+      tags: ["family", "noun"],
+    },
+    {
+      id: "el-abuelo", type: "word", pos: "noun", target: "el abuelo", gender: "m", plural: "los abuelos",
+      en: "the grandfather",
+      distractors: ["la abuela", "el padre", "el abuso"],
+      tags: ["family", "noun"],
+    },
+    {
+      id: "la-abuela", type: "word", pos: "noun", target: "la abuela", gender: "f", plural: "las abuelas",
+      en: "the grandmother",
+      distractors: ["el abuelo", "la madre", "la abeja"],
+      tags: ["family", "noun"],
+    },
+    {
+      id: "el-esposo", type: "word", pos: "noun", target: "el esposo", gender: "m", plural: "los esposos",
+      en: "the husband",
+      accept: [{ text: "el marido" }],
+      distractors: ["la esposa", "el novio", "el hermano"],
+      tags: ["family", "noun"],
+    },
+    {
+      id: "la-esposa", type: "word", pos: "noun", target: "la esposa", gender: "f", plural: "las esposas",
+      en: "the wife",
+      accept: [{ text: "la mujer" }],
+      distractors: ["el esposo", "la novia", "la hermana"],
+      tags: ["family", "noun"],
+    },
+
+    // ── mi, tu, su ───────────────────────────────────────────
+    {
+      id: "mi", type: "word", pos: "other", target: "mi",
+      en: "my",
+      accept: [{ text: "mis" }],
+      distractors: ["mí", "me", "tu"],
+      note: { en: "Plural 'mis': 'mis hermanos'. 'mí' with an accent means 'me' (para mí)." },
+      grammar: ["es-g-posesivos"],
+      tags: ["possessive", "basic"],
+    },
+    {
+      id: "tu-pos", type: "word", pos: "other", target: "tu",
+      en: "your (informal)",
+      accept: [{ text: "tus" }],
+      distractors: ["tú", "su", "te"],
+      note: { en: "No accent: 'tu' = your, 'tú' = you. Plural 'tus'." },
+      grammar: ["es-g-posesivos"],
+      tags: ["possessive", "basic"],
+    },
+    {
+      id: "su", type: "word", pos: "other", target: "su",
+      en: "his / her / their / your (formal)",
+      accept: [{ text: "sus" }],
+      distractors: ["tu", "se", "sí"],
+      note: { en: "One word for his, her, their and the formal your; the context tells you which. Plural 'sus'." },
+      grammar: ["es-g-posesivos"],
+      tags: ["possessive", "basic"],
+    },
+    {
+      id: "pat-posesivos", type: "pattern", target: "mi / mis · tu / tus · su / sus",
+      en: "my, your, his, her",
+      pattern: {
+        rule: g(
+          "mi, tu and su agree with the thing owned, not with the owner: add -s when it's plural. Mi hermano, mis hermanos.",
+          "«mi», «tu» y «su» concuerdan con lo que se posee: llevan -s en plural. Mi hermano, mis hermanos.",
+        ),
+        table: [
+          ["", "one", "more than one"],
+          ["yo", "mi hermano", "mis hermanos"],
+          ["tú", "tu hermana", "tus hermanas"],
+          ["él / ella / usted", "su hijo", "sus hijos"],
+        ],
+        meanings: [
+          null,
+          g("my brother · my brothers", "mi hermano · mis hermanos"),
+          g("your sister · your sisters", "tu hermana · tus hermanas"),
+          g("his / her / your son · sons", "su hijo · sus hijos"),
+        ],
+      },
+      question: {
+        prompt: g("Complete: '___ padres viven en Lima.' (my)", "Completa: «___ padres viven en Lima.» (yo)"),
+        options: ["Mis", "Mi", "Mí"],
+        answer: 0,
+      },
+      exercises: ["question"], grammar: ["es-g-posesivos"], tags: ["grammar", "possessive"],
+    },
+
+    // ── Sentences ────────────────────────────────────────────
+    {
+      id: "este-es", type: "sentence", target: "Este es mi hermano, Pablo.",
+      en: "This is my brother, Pablo.",
+      accept: [{ text: "Éste es mi hermano, Pablo." }, { text: "Este es mi hermano Pablo." }],
+      distractors: ["Esta es mi hermano, Pablo.", "Este es mis hermano, Pablo.", "Este es mí hermano, Pablo."],
+      note: { en: "Introducing a woman: 'Esta es mi hermana.'" },
+      annot: { Este: g("this (masculine)", "este") },
+      tags: ["family", "introductions"],
+    },
+    {
+      id: "esta-es", type: "sentence", target: "Esta es mi madre.",
+      en: "This is my mother.",
+      accept: [{ text: "Ésta es mi madre." }, { text: "Esta es mi mamá." }],
+      errors: [{ text: "Está es mi madre.", feedback: { en: "'esta' (this) has no accent; 'está' is the verb estar.", es: "«esta» no lleva tilde; «está» es el verbo estar." } }],
+      distractors: ["Este es mi madre.", "Está es mi madre.", "Esta es mis madre."],
+      annot: { Esta: g("this (feminine)", "esta") },
+      tags: ["family", "introductions"],
+    },
+    {
+      id: "mi-hermana-se-llama", type: "sentence", target: "Mi hermana se llama Laura.",
+      en: "My sister's name is Laura.",
+      accept: [{ text: "Mi hermana es Laura." }],
+      distractors: ["Mi hermana me llama Laura.", "Mis hermana se llama Laura.", "Mi hermana se llamo Laura."],
+      tags: ["family"],
+    },
+    {
+      id: "tienes-hermanos", type: "sentence", target: "¿Tienes hermanos?", register: "informal",
+      en: "Do you have any brothers or sisters? (informal)",
+      accept: [{ text: "¿Tú tienes hermanos?" }],
+      distractors: ["¿Tienes hermanas?", "¿Tiene hermanos?", "¿Tengo hermanos?"],
+      note: { en: "No word for 'any': just the noun in the plural." },
+      tags: ["family", "register"],
+    },
+    {
+      id: "tengo-dos-hermanos", type: "sentence", target: "Sí, tengo dos hermanos y una hermana.",
+      en: "Yes, I have two brothers and a sister.",
+      accept: [{ text: "Sí, tengo dos hermanos y una hermana" }, { text: "Tengo dos hermanos y una hermana." }],
+      distractors: ["Sí, tengo dos hermano y una hermana.", "Sí, tienes dos hermanos y una hermana.", "Sí, tengo dos hermanos y un hermana."],
+      tags: ["family"],
+    },
+    {
+      id: "no-tengo-hijos", type: "sentence", target: "No tengo hijos.",
+      en: "I don't have children.",
+      accept: [{ text: "Yo no tengo hijos." }],
+      distractors: ["No tengo hijo.", "Tengo no hijos.", "No tienes hijos."],
+      tags: ["family", "negation"],
+    },
+    {
+      id: "tiene-usted-hijos", type: "sentence", target: "¿Tiene usted hijos?", register: "formal",
+      en: "Do you have children? (formal)",
+      accept: [{ text: "¿Usted tiene hijos?" }, { text: "¿Tiene hijos?" }],
+      distractors: ["¿Tienes hijos?", "¿Tiene usted hijo?", "¿Tienen ustedes hijos?"],
+      tags: ["family", "register"],
+    },
+
+    // ── Listening + dialogue ─────────────────────────────────
+    {
+      id: "lis-familia", type: "listening", target: "Mis padres viven en Lima. Mi hermana vive en Buenos Aires con su esposo.",
+      en: "My parents live in Lima. My sister lives in Buenos Aires with her husband.",
+      question: {
+        prompt: g("Who lives in Buenos Aires?", "¿Quién vive en Buenos Aires?"),
+        options: [g("The sister and her husband", "La hermana y su esposo"), g("The parents", "Los padres"), g("The brother", "El hermano")],
+        answer: 0,
+      },
+      tags: ["listening", "family"],
+    },
+    {
+      id: "dlg-foto", type: "dialogue", target: "Es mi abuela. Tiene noventa años.", register: "informal",
+      en: "It's my grandmother. She's ninety.",
+      turns: [
+        { who: "A", target: "¿Quién es ella?", en: "Who is she?" },
+        { who: "B", target: "Es mi abuela. Tiene noventa años.", en: "It's my grandmother. She's ninety." },
+        { who: "A", target: "¡Noventa! ¿Y él?", en: "Ninety! And him?" },
+        { who: "B", target: "Es mi hermano, Diego. Vive en Chile con su esposa y sus hijos.", en: "That's my brother, Diego. He lives in Chile with his wife and children." },
+      ],
+      question: {
+        prompt: g("Who is Diego?", "¿Quién es Diego?"),
+        options: [g("B's brother", "El hermano de B"), g("B's grandfather", "El abuelo de B"), g("B's son", "El hijo de B")],
+        answer: 0,
+      },
+      tags: ["dialogue", "family"],
+    },
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-tio", "el tío", "m", "los tíos", "the uncle", ["el río", "el tipo", "la tía"], { note: { en: "'mis tíos' can mean my uncles, or my uncle and aunt together." } }),
+    noun("la-tia", "la tía", "f", "las tías", "the aunt", ["la tienda", "el tío", "la vía"]),
+    noun("el-primo", "el primo", "m", "los primos", "the cousin", ["el primero", "el premio", "el príncipe"], { accept: [{ text: "la prima" }], note: { en: "A female cousin is 'la prima'." } }),
+    sent("somos-cinco", "En mi familia somos cinco.", "There are five of us in my family.", ["En mi familia estamos cinco.", "En mi familia son cinco nosotros.", "En mi familia somos cinco son."], { note: { en: "Spanish counts people with 'ser': 'Somos cuatro' (there are four of us)." } }),
+  ]),
+};

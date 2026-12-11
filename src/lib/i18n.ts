@@ -417,9 +417,12 @@ const en = {
   sSpeaking: "Speaking exercises",
   sSpeakingSoon: "Coming soon",
   sBridge: "Bridge tips (cognates, false friends)",
-  sRegionTips: "Regional tips (Switzerland, Portugal)",
+  sRegionTips: "Regional tips (Switzerland, Portugal, Spanish-speaking countries)",
   inSwitzerland: "In Switzerland:",
   inPortugal: "In Portugal:",
+  inMexico: "In Mexico:",
+  inArgentina: "In Argentina:",
+  inSpain: "In Spain:",
   dialect: "dialect",
   sSpeed: "Speed-round timer",
   sFeel: "Feel",
@@ -579,7 +582,7 @@ const en = {
   courseAnswer: "Course answer",
   why: "Why?",
   // misc
-  langName: { it: "Italian", de: "German", en: "English", fr: "French", pt: "Portuguese" } as Record<TargetLang, string>,
+  langName: { it: "Italian", de: "German", en: "English", fr: "French", pt: "Portuguese", es: "Spanish" } as Record<TargetLang, string>,
   baseName: { es: "Español", en: "English" } as Record<string, string>,
 };
 
@@ -989,9 +992,12 @@ const es: Dict = {
   sSpeaking: "Ejercicios de habla",
   sSpeakingSoon: "Muy pronto",
   sBridge: "Puentes (palabras parecidas, falsos amigos)",
-  sRegionTips: "Tips regionales (Suiza, Portugal)",
+  sRegionTips: "Tips regionales (Suiza, Portugal, países hispanohablantes)",
   inSwitzerland: "En Suiza:",
   inPortugal: "En Portugal:",
+  inMexico: "En México:",
+  inArgentina: "En Argentina:",
+  inSpain: "En España:",
   dialect: "dialecto",
   sSpeed: "Cronómetro de la ronda rápida",
   sFeel: "Sonido y vibración",
@@ -1149,7 +1155,7 @@ const es: Dict = {
   tutorRaised: "El tutor lo acepta como válido.",
   courseAnswer: "Respuesta del curso",
   why: "¿Por qué?",
-  langName: { it: "italiano", de: "alemán", en: "inglés", fr: "francés", pt: "portugués" },
+  langName: { it: "italiano", de: "alemán", en: "inglés", fr: "francés", pt: "portugués", es: "español" },
   baseName: { es: "Español", en: "English" },
 };
 
