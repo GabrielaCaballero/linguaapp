@@ -42,5 +42,16 @@ export const unit: Unit = {
       ["What is the critic's opinion?", "¿Qué opina el crítico?"], [["Very positive despite the length", "Muy positiva a pesar de la duración"], ["Too long and boring", "Demasiado larga y aburrida"], ["The actors were bad", "Los actores fueron malos"]]),
     dlg("dlg-museo", [["A", "¿Qué te pareció la exposición?", "What did you think of the exhibition?"], ["B", "Me encantó, aunque había muchísima gente.", "I loved it, although there were loads of people."], ["A", "Pues yo iré el martes, que dicen que está más tranquilo.", "Well, I'll go on Tuesday; they say it's quieter."]], 1,
       ["What was the problem for B?", "¿Qué problema tuvo B?"], [["There were too many people", "Había demasiada gente"], ["It was closed", "Estaba cerrada"], ["It was boring", "Era aburrida"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-autor", "el autor", "m", "los autores", "the author", ["el actor", "el autobús", "el auto"], { accept: [{ text: "la autora" }] }),
+    noun("el-pintor", "el pintor", "m", "los pintores", "the painter", ["el pinto", "el pastor", "el pinchazo"], { accept: [{ text: "la pintora" }] }),
+    noun("la-pintura", "la pintura", "f", "las pinturas", "painting / paint", ["la pinza", "la postura", "la piscina"]),
+    noun("la-entrada", "la entrada", "f", "las entradas", "the ticket (for a show) / the entrance", ["la entrevista", "la salida", "la estrada"], { note: { en: "In Mexico a show ticket is also 'un boleto'." } }),
+    word("recomendar", "verb", "recomendar", "to recommend", ["recordar", "remendar", "comentar"], { note: { en: "e → ie: 'Te recomiendo esta novela'." } }),
+    word("estrenar", "verb", "estrenar", "to premiere / to use for the first time", ["entrenar", "estrechar", "extrañar"], { note: { en: "'el estreno' is the premiere." } }),
+    sent("te-recomiendo-que", "Te recomiendo que la veas en versión original.", "I recommend you watch it in the original language. (informal)", ["Te recomiendo que la ves en versión original.", "Te recomiendo que la verías en versión original.", "Te recomiendo que veas la en versión original."], { register: "informal", note: { en: "'recomendar que' takes the subjunctive." } }),
+    sent("aunque-llueva", "Aunque llueva, iremos al festival.", "Even if it rains, we'll go to the festival.", ["Aunque lloverá, iremos al festival.", "Aunque llueva, iríamos al festival ayer.", "Aunque llueva, vamos a ir festival."]),
+    sent("estas-guapisima", "¡Estás guapísima!", "You look gorgeous! (to a woman)", ["¡Eres guapísima ahora!", "¡Estás guapísma!", "¡Estás guapisísima!"], { note: { en: "With 'estar' it compliments how someone looks today." } }),
+    phrase("no-me-convencio", "No me convenció.", "It didn't win me over.", ["No me convencí.", "No me convence ayer.", "No me convenció a mí me."]),
   ]),
 };

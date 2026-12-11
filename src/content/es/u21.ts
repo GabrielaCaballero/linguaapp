@@ -43,5 +43,17 @@ export const unit: Unit = {
       ["Does the speaker regret staying?", "¿Se arrepiente de haberse quedado?"], [["No, they met their partner", "No, conoció a su pareja"], ["Yes, very much", "Sí, mucho"], ["They don't say", "No lo dice"]]),
     dlg("dlg-examen", [["A", "Suspendí el examen de conducir otra vez.", "I failed the driving test again."], ["B", "Si hubieras practicado más, habrías aprobado.", "If you had practised more, you would have passed."], ["A", "Ya lo sé, pero ya no tiene remedio.", "I know, but there's nothing to be done about it now."]], 1,
       ["What does B think?", "¿Qué piensa B?"], [["A should have practised more", "A debería haber practicado más"], ["The test was unfair", "El examen fue injusto"], ["A passed", "A aprobó"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    word("lamentar", "verb", "lamentar", "to regret / to be sorry about (formal)", ["lamer", "levantar", "alimentar"], { note: { en: "Formal: 'Lamentamos las molestias' (we apologise for the inconvenience)." } }),
+    noun("la-culpa", "la culpa", "f", "las culpas", "the blame / the fault", ["la cumbre", "la copa", "la pulga"], { note: { en: "'Es culpa mía' means it's my fault." } }),
+    noun("la-consecuencia", "la consecuencia", "f", "las consecuencias", "the consequence", ["la secuencia", "la conciencia", "la coherencia"]),
+    phrase("lo-siento-muchisimo", "Lo siento muchísimo.", "I'm really sorry.", ["Lo siento muchísima.", "Me siento muchísimo.", "Lo sentí muchísimo ahora."], { note: { en: "'Me siento' means I feel; the apology is 'Lo siento'." } }),
+    sent("ojala-no-hubiera-dicho", "Ojalá no hubiera dicho nada.", "I wish I hadn't said anything.", ["Ojalá no habría dicho nada.", "Ojalá no he dicho nada.", "Ojalá no hubiera decido nada."]),
+    sent("habria-sido-mejor", "Habría sido mejor esperar.", "It would have been better to wait.", ["Había sido mejor esperar mañana.", "Habría estado mejor esperar.", "Habría sido mejor a esperar."]),
+    sent("si-hubieras-venido", "Si hubieras venido, te habrías divertido.", "If you had come, you would have had fun. (informal)", ["Si habrías venido, te habrías divertido.", "Si hubieras venido, te hubieras divertir.", "Si hubieras venido, te divertías ayer."], { register: "informal" }),
+    tab("tab-condicional-compuesto", "condicional compuesto", "habría ido", "the conditional perfect", "es-g-condicional-compuesto", ["habría + ir", "habría + ir"],
+      [["yo", "habría ido"], ["tú", "habrías ido"], ["él / ella / usted", "habría ido"], ["nosotros", "habríamos ido"], ["ellos / ustedes", "habrían ido"]]),
+    sent("deberia-haberlo-pensado", "Debería haberlo pensado antes.", "I should have thought of it before.", ["Debería haberlo pensar antes.", "Debía haberlo pensado antes mañana.", "Debería haber lo pensado antes."], { note: { en: "'debería haber' + participle means should have." } }),
+    phrase("a-lo-hecho-pecho", "A lo hecho, pecho.", "What's done is done.", ["A lo hecho, el pecho.", "Lo hecho, a pecho.", "A lo hecho, pechos."], { note: { en: "A saying: face up to the consequences of what you've done." } }),
   ]),
 };

@@ -42,5 +42,16 @@ export const unit: Unit = {
       ["What does the speaker conclude?", "¿Qué concluye el hablante?"], [["We should try it", "Deberíamos probarla"], ["It reduces productivity", "Reduce la productividad"], ["It's bad for health", "Es mala para la salud"]]),
     dlg("dlg-debate-b2", [["A", "Yo creo que hay que prohibir los coches en el centro.", "I think cars should be banned from the centre."], ["B", "Entiendo tu argumento; en cambio, los comercios perderían clientes.", "I understand your argument; on the other hand, shops would lose customers."], ["A", "No necesariamente, si mejoramos el transporte público.", "Not necessarily, if we improve public transport."]], 1,
       ["What is B's objection?", "¿Cuál es la objeción de B?"], [["Shops would lose customers", "Los comercios perderían clientes"], ["Public transport is too expensive", "El transporte público es demasiado caro"], ["Pollution isn't a problem", "La contaminación no es un problema"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-debate", "el debate", "m", "los debates", "the debate", ["el embate", "el bate", "el dibujo"]),
+    noun("el-inconveniente", "el inconveniente", "m", "los inconvenientes", "the drawback", ["el incidente", "el inconsciente", "el ingrediente"], { note: { en: "'No hay inconveniente' means there's no problem." } }),
+    word("opinar", "verb", "opinar", "to think / to give an opinion", ["opinión", "operar", "optar"], { note: { en: "'¿Qué opinas?' asks what someone thinks." } }),
+    word("es-decir", "other", "es decir", "that is / i.e.", ["es dicho", "dice es", "o decir"], { grammar: ["es-g-conectores"] }),
+    word("en-cambio", "other", "en cambio", "on the other hand / whereas", ["en cambios", "al cambio", "el cambio"], { grammar: ["es-g-conectores"], note: { en: "'a cambio de' means in exchange for." } }),
+    sent("se-quedo-sin-palabras", "Se quedó sin palabras.", "She was left speechless.", ["Se puso sin palabras.", "Se quedaba sin palabra.", "Quedó se sin palabras."], { note: { en: "'quedarse sin' + noun: to be left without, to run out of." } }),
+    sent("se-hizo-famoso", "Se hizo famoso con su primera canción.", "He became famous with his first song.", ["Se hizo famosa con su primero canción.", "Hizo se famoso con su primera canción.", "Se ha hecho famoso con su primera canción ayer."]),
+    sent("para-que-todos-entiendan", "Lo explicaré otra vez para que todos lo entiendan.", "I'll explain it again so that everyone understands.", ["Lo explicaré otra vez para que todos lo entienden.", "Lo explicaré otra vez para todos lo entiendan.", "Lo explicaré otra vez para que todos lo entendieran mañana."]),
+    phrase("en-primer-lugar", "en primer lugar", "firstly / in the first place", ["en lugar primero", "al primer lugar", "en primero lugar"], { note: { en: "Then 'en segundo lugar' and 'por último'." } }),
+    phrase("estoy-en-contra", "Estoy totalmente en contra.", "I'm completely against it.", ["Estoy totalmente a contra.", "Soy totalmente en contra.", "Estoy total en contra."]),
   ]),
 };

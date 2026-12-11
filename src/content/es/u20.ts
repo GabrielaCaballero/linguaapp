@@ -44,5 +44,16 @@ export const unit: Unit = {
       ["What do the unions think?", "¿Qué opinan los sindicatos?"], [["The rise isn't enough", "La subida no es suficiente"], ["The rise is too high", "La subida es demasiado alta"], ["They agree completely", "Están totalmente de acuerdo"]]),
     dlg("dlg-noticias", [["A", "¿Viste las noticias? Dicen que va a haber huelga de transporte.", "Did you see the news? They say there's going to be a transport strike."], ["B", "¿En serio? ¿Y dijeron cuándo empezaría?", "Really? And did they say when it would start?"], ["A", "El lunes, pero no saben cuántos días durará.", "On Monday, but they don't know how many days it will last."]], 2,
       ["What is still unknown?", "¿Qué no se sabe todavía?"], [["How long the strike will last", "Cuánto durará la huelga"], ["When it starts", "Cuándo empieza"], ["Who is striking", "Quién hace huelga"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-sindicato", "el sindicato", "m", "los sindicatos", "the (trade) union", ["el síndico", "el sindicalista", "el síndrome"]),
+    noun("la-huelga", "la huelga", "f", "las huelgas", "the strike", ["la huella", "la holgura", "la juerga"], { note: { en: "'estar en huelga' means to be on strike." } }),
+    noun("el-pronostico", "el pronóstico", "m", "los pronósticos", "the forecast", ["el diagnóstico", "el pronombre", "el protagonista"], { note: { en: "'el pronóstico del tiempo' is the weather forecast." } }),
+    noun("el-acontecimiento", "el acontecimiento", "m", "los acontecimientos", "the (important) event", ["el conocimiento", "el acompañamiento", "el abastecimiento"]),
+    word("anunciar", "verb", "anunciar", "to announce", ["renunciar", "pronunciar", "denunciar"], { note: { en: "'el anuncio' is an announcement or an advertisement." } }),
+    tab("tab-futuro-hacer", "hacer — futuro", "haré", "hacer: simple future", "es-g-futuro", ["Conjugate hacer in the future", "Conjuga «hacer» en futuro"],
+      [["yo", "haré"], ["tú", "harás"], ["él / ella / usted", "hará"], ["nosotros", "haremos"], ["ellos / ustedes", "harán"]]),
+    sent("le-pregunto-si", "La periodista le preguntó si pensaba presentarse a las elecciones.", "The journalist asked him whether he intended to run in the election.", ["La periodista le preguntó sí pensaba presentarse a las elecciones.", "La periodista le preguntó cuándo si pensaba presentarse a las elecciones.", "La periodista le preguntó si piensa presentarse a las elecciones ayer."], { note: { en: "'si' without an accent means whether; 'sí' with an accent means yes." } }),
+    sent("explico-que", "El portavoz explicó que no habría cambios.", "The spokesperson explained that there would be no changes.", ["El portavoz explicó que no habrá cambios ayer.", "El portavoz explicó que no hubiera cambios.", "El portavoz explicó no que habría cambios."], { note: { en: "A future seen from the past becomes conditional: 'habrá' → 'habría'." } }),
+    phrase("segun-fuentes", "según fuentes oficiales", "according to official sources", ["según fuentes oficial", "según las fuentes oficial", "según de fuentes oficiales"]),
   ]),
 };

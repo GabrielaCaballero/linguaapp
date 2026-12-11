@@ -157,4 +157,13 @@ export const grammar4: GrammarPoint[] = [
     table: { head: ["principal", "subordinada"], rows: [["Quiero que…", "…vengas."], ["Querré que…", "…vengas."], ["Quería que…", "…vinieras."], ["Me gustaría que…", "…vinieras."]] },
     ex: [["Me pidieron que firmara aquí.", "They asked me to sign here."], ["Sería mejor que lo dijeras tú.", "It would be better if you said it."]],
   }),
+  // ── added 2026-12-11 ──
+  card({
+    id: "es-g-se-accidental", cefr: "B2",
+    t: ["Accidents with se: se me olvidó", "«se» de involuntariedad"],
+    s: ["se + me / te / le… + verb agreeing with the thing: se me cayó, se me rompieron.", "se + me / te / le + verbo que concuerda con la cosa."],
+    r: ["For accidents, Spanish makes the thing the subject and the person an indirect object: 'Se me cayó el vaso' (I dropped the glass, literally 'the glass fell on me'). The verb agrees with the thing: 'Se me olvidaron las llaves'. It sounds less like a confession of guilt.", "La cosa es el sujeto; la persona, objeto indirecto."],
+    table: { head: ["verbo", "ejemplo"], rows: [["olvidar", "Se me olvidó la cita."], ["caer", "Se le cayeron las gafas."], ["romper", "Se nos rompió la tele."], ["perder", "Se te perdió el boleto."]] },
+    ex: [["Perdona, se me olvidó llamarte.", "Sorry, I forgot to call you."], ["Se nos acabó la leche.", "We've run out of milk."]],
+  }),
 ];
