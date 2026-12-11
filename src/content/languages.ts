@@ -111,8 +111,8 @@ export const LANG_INFO: Record<TargetLang, LangInfo> = {
   es: {
     // Neutral Latin-American Spanish (tú, ustedes; no voseo or vosotros), for English speakers:
     // explained in English only, like the English course is explained in Spanish only
-    // (decisions.md 2026-12-09). Hidden until the course is long enough and reviewed.
-    available: false,
+    // (decisions.md 2026-12-09). Visible since 2026-12-11; native review still pending.
+    available: true,
     bases: ["en"],
     native: "Español",
     seal: "ES",
