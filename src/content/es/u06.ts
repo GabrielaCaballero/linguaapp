@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, g } from "./b";
+import { buildEs, g, noun, sent } from "./b";
 
 export const unit: Unit = {
   id: "es-u06",
@@ -274,5 +274,9 @@ export const unit: Unit = {
       },
       tags: ["dialogue", "directions"],
     },
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-supermercado", "el supermercado", "m", "los supermercados", "the supermarket", ["el mercado", "el supervisor", "el superior"]),
+    noun("el-museo", "el museo", "m", "los museos", "the museum", ["el mueble", "el muslo", "la musa"]),
+    sent("perdone-donde-esta", "Perdone, ¿dónde está el museo?", "Excuse me, where is the museum? (formal)", ["Perdone, ¿dónde es el museo?", "Perdone, ¿dónde hay el museo?", "Perdone, ¿dónde está la museo?"], { register: "formal", note: { en: "'Perdone' gets a stranger's attention politely; with a friend, 'Perdona'." } }),
   ]),
 };

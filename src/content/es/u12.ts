@@ -50,5 +50,15 @@ export const unit: Unit = {
       ["What time does the flight leave now?", "¿A qué hora sale ahora el vuelo?"], [["At ten fifteen", "A las diez y cuarto"], ["At twelve", "A las doce"], ["At ten", "A las diez"]]),
     dlg("dlg-hotel", [["A", "Buenas noches. Tengo una reserva a nombre de Rivera.", "Good evening. I have a reservation under the name Rivera."], ["B", "Sí, una habitación doble para tres noches. ¿Me deja su pasaporte?", "Yes, a double room for three nights. May I have your passport?"], ["A", "Aquí lo tiene. ¿A qué hora es el desayuno?", "Here you are. What time is breakfast?"], ["B", "De siete a diez, en el primer piso.", "From seven to ten, on the first floor."]], 1,
       ["How many nights is the booking for?", "¿Para cuántas noches es la reserva?"], [["Three", "Tres"], ["Two", "Dos"], ["Ten", "Diez"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    pat("pat-pronombres-prep", "para mí · conmigo · contigo", "pronouns after prepositions", "es-g-pronombres-prep",
+      ["After a preposition 'yo' becomes 'mí' and 'tú' becomes 'ti': 'para mí', 'sin ti'. With 'con' they join: 'conmigo', 'contigo'. Other persons keep their usual form: 'con él', 'para usted'.", "mí, ti; conmigo, contigo; el resto no cambia."],
+      [["para mí", "conmigo"], ["para ti", "contigo"], ["para él", "con él"]], null,
+      ["'Do you want to come with me?' is…", "«Do you want to come with me?» es…"], ["¿Quieres venir conmigo?", "¿Quieres venir con mí?", "¿Quieres venir con yo?"]),
+    sent("vienes-conmigo", "¿Vienes conmigo al aeropuerto?", "Are you coming to the airport with me? (informal)", ["¿Vienes con mí al aeropuerto?", "¿Vienes con yo al aeropuerto?", "¿Vienes conmigo en el aeropuerto ayer?"], { register: "informal" }),
+    noun("el-pasaporte", "el pasaporte", "m", "los pasaportes", "the passport", ["el pasajero", "el pasatiempo", "el aporte"]),
+    noun("el-equipaje", "el equipaje", "m", "los equipajes", "the luggage", ["el equipo", "el paisaje", "el pasaje"], { note: { en: "Uncountable, as in English: 'mucho equipaje'." } }),
+    phrase("ida-y-vuelta", "un boleto de ida y vuelta", "a round-trip ticket", ["un boleto de ida o vuelta", "un boleto de vuelta y ida", "un boleto para ida y vuelta"], { accept: [{ text: "un billete de ida y vuelta" }], note: { en: "One way is 'de ida'; in Spain a ticket is 'un billete'." } }),
+    sent("el-tren-llega", "El tren llega a las nueve y media.", "The train arrives at half past nine.", ["El tren llega a las nueve y medio.", "El tren llega en las nueve y media.", "El tren llegas a las nueve y media."]),
   ]),
 };

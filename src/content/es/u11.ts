@@ -51,5 +51,13 @@ export const unit: Unit = {
       ["Who did the speaker live with?", "¿Con quién vivía?"], [["Her grandparents", "Con sus abuelos"], ["Her parents", "Con sus padres"], ["Her brother", "Con su hermano"]]),
     dlg("dlg-infancia", [["A", "¿Cómo eras de niño?", "What were you like as a kid?"], ["B", "Era muy tímido, pero me gustaba mucho leer.", "I was very shy, but I loved reading."], ["A", "¿Y tenías muchos amigos?", "And did you have many friends?"], ["B", "No muchos. Un día llegó un niño nuevo a la escuela y nos hicimos amigos.", "Not many. One day a new boy came to school and we became friends."]], 1,
       ["What did B like as a child?", "¿Qué le gustaba a B de niño?"], [["Reading", "Leer"], ["Playing football", "Jugar al fútbol"], ["Going to school", "Ir a la escuela"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-recreo", "el recreo", "m", "los recreos", "break time (at school)", ["el recuerdo", "el crédito", "el recado"]),
+    noun("el-maestro", "el maestro", "m", "los maestros", "the (primary school) teacher", ["el músico", "el ministro", "el mástil"], { accept: [{ text: "la maestra" }], note: { en: "A female teacher is 'la maestra'; at secondary school, 'el profesor'." } }),
+    noun("el-vecino", "el vecino", "m", "los vecinos", "the neighbor", ["el vicio", "el veneno", "el viento"], { accept: [{ text: "la vecina" }] }),
+    word("mayor", "adj", "mayor", "older / elder", ["mejor", "mayo", "menor"], { note: { en: "'mi hermano mayor' is my older brother; 'menor' means younger." } }),
+    sent("cuando-era-nino", "Cuando era niño, quería ser bombero.", "When I was a kid, I wanted to be a firefighter.", ["Cuando fui niño, quería ser bombero.", "Cuando era niño, quise ser bombero siempre.", "Cuando estaba niño, quería ser bombero."], { note: { en: "Ages and descriptions in the past take the imperfect: 'era', 'tenía', 'quería'." } }),
+    sent("antes-no-habia", "Antes no había tantos coches.", "There didn't use to be so many cars.", ["Antes no habían tantos coches.", "Antes no hubo tantos coches siempre.", "Antes no había tantas coches."], { note: { en: "'había' never goes plural: 'había muchos coches', not 'habían'." } }),
+    phrase("ya-no", "ya no", "not anymore / no longer", ["ya sí", "no ya", "todavía no"], { note: { en: "'Ya no vivo allí' means I don't live there anymore." } }),
   ]),
 };

@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, noun, word, phrase, sent, pat, lis, dlg } from "./b";
+import { buildEs, noun, word, phrase, sent, pat, lis, dlg, snd } from "./b";
 
 export const unit: Unit = {
   id: "es-u09",
@@ -52,5 +52,15 @@ export const unit: Unit = {
       ["How much cheese does the customer want?", "¿Cuánto queso quiere?"], [["Half a kilo", "Medio kilo"], ["A kilo", "Un kilo"], ["A dozen", "Una docena"]]),
     dlg("dlg-mercado", [["A", "Buenos días. ¿Qué le doy?", "Good morning. What can I get you?"], ["B", "¿A cuánto están las manzanas?", "How much are the apples?"], ["A", "A dos dólares el kilo.", "Two dollars a kilo."], ["B", "Entonces, dos kilos, por favor.", "Then two kilos, please."]], 1,
       ["How many kilos does B buy?", "¿Cuántos kilos compra B?"], [["Two", "Dos"], ["One", "Uno"], ["Half a kilo", "Medio kilo"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    snd("s-b-v", "vino", "wine", ["fino", "pino", "dino"], "b and v sound the same in Spanish, a soft b with no English v: 'vino', 'bueno'.", "b-v"),
+    snd("s-j", "jamón", "ham", ["llamón", "chamón", "yamón"], "j is a breathy h from the back of the throat: 'jamón', 'jugo'.", "j"),
+    pat("pat-comparativos", "más … que · menos … que · tan … como", "comparing", "es-g-comparativos",
+      ["Compare with 'más' + adjective + 'que' (more … than) or 'menos' + adjective + 'que' (less … than). 'tan' + adjective + 'como' means 'as … as', and 'mejor' and 'peor' mean 'better' and 'worse'.", "más / menos … que; tan … como; mejor, peor."],
+      [["más caro que"], ["menos caro que"], ["tan caro como"]], [["more expensive than", "superioridad"], ["less expensive than", "inferioridad"], ["as expensive as", "igualdad"]],
+      ["Complete: 'Las manzanas son ___ baratas que las peras.' (= more)", "Completa: «Las manzanas son ___ baratas que las peras.» (= superioridad)"], ["más", "tan", "mucho"]),
+    sent("mas-caro-que", "El queso es más caro que el pan.", "Cheese is more expensive than bread.", ["El queso es más caro como el pan.", "El queso es más cara que el pan.", "El queso es tan caro que el pan."]),
+    word("barato", "adj", "barato", "cheap", ["bravo", "caro", "bajo"], { note: { en: "Its opposite is 'caro' (expensive)." } }),
+    word("mejor", "adj", "mejor", "better", ["mayor", "mejora", "peor"], { note: { en: "Never 'más bueno' for 'better': say 'mejor'." } }),
   ]),
 };

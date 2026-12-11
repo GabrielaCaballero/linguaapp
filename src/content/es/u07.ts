@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, g, noun, word, phrase, sent, pat, tab, lis, dlg } from "./b";
+import { buildEs, g, noun, word, phrase, sent, pat, tab, lis, dlg, snd } from "./b";
 
 export const unit: Unit = {
   id: "es-u07",
@@ -53,5 +53,15 @@ export const unit: Unit = {
       ["What time does the speaker get home?", "¿A qué hora vuelve a casa?"], [["At five", "A las cinco"], ["At seven", "A las siete"], ["At six", "A las seis"]]),
     dlg("dlg-horario", [["A", "¿A qué hora te levantas?", "What time do you get up?"], ["B", "Entre semana, a las seis y media. ¿Y tú?", "On weekdays, at six thirty. And you?"], ["A", "Yo duermo hasta las ocho. Trabajo desde casa.", "I sleep until eight. I work from home."], ["B", "¡Qué suerte!", "Lucky you!"]], 2,
       ["Why does A get up late?", "¿Por qué A se levanta tarde?"], [["A works from home", "Trabaja desde casa"], ["A doesn't work", "No trabaja"], ["A goes to bed late", "Se acuesta tarde"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    snd("s-h", "hora", "hour / time", ["ora", "jora", "orra"], "h is always silent in Spanish: 'hora', 'hola', 'hay'.", "h"),
+    snd("s-d", "nada", "nothing", ["nara", "nata", "naza"], "Between vowels d is soft, like th in 'this': 'nada', 'todo'.", "d"),
+    pat("pat-negacion", "no… nunca · no… nada · no… nadie", "double negatives", "es-g-negacion",
+      ["Spanish doubles negatives. If 'nunca', 'nada' or 'nadie' comes after the verb, put 'no' before it: 'No desayuno nunca'. If the negative word comes first, drop 'no': 'Nunca desayuno'.", "«no» + verbo + nunca / nada / nadie; o «nunca» + verbo."],
+      [["No desayuno nunca.", "Nunca desayuno."], ["No llama nadie.", "Nadie llama."]], [["I never have breakfast.", "nunca"], ["Nobody calls.", "nadie"]],
+      ["Complete: 'Los domingos no hago ___.' (= nothing)", "Completa: «Los domingos no hago ___.» (= ninguna cosa)"], ["nada", "algo", "nunca"]),
+    sent("no-hago-nada", "Los domingos no hago nada.", "On Sundays I don't do anything.", ["Los domingos hago nada.", "Los domingos no hago algo.", "Los domingos no hago nadie."], { note: { en: "Spanish needs both words: 'no hago nada' is the rule, not a mistake." } }),
+    word("a-veces", "adv", "a veces", "sometimes", ["a vez", "las veces", "a menudo"], { note: { en: "'a veces' (sometimes), 'a menudo' (often), 'siempre' (always)." } }),
+    word("todos-los-dias", "adv", "cada día", "each day", ["cada días", "cualquier día", "un día"], { accept: [{ text: "todos los días" }] }),
   ]),
 };

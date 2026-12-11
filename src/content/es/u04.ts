@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, g } from "./b";
+import { buildEs, g, noun, word, sent } from "./b";
 
 export const unit: Unit = {
   id: "es-u04",
@@ -244,5 +244,12 @@ export const unit: Unit = {
       },
       tags: ["dialogue", "ordering"],
     },
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("la-taza", "la taza", "f", "las tazas", "the cup", ["la casa", "el vaso", "la tapa"], { note: { en: "'una taza de café' is a cup of coffee." } }),
+    noun("el-vaso", "el vaso", "m", "los vasos", "the glass (for drinking)", ["el vino", "el paso", "la taza"], { note: { en: "A drinking glass is 'un vaso'; glass as a material is 'el vidrio'." } }),
+    noun("el-azucar", "el azúcar", "m", "los azúcares", "sugar", ["el azul", "el agua", "el arroz"], { note: { en: "'sin azúcar' means without sugar." } }),
+    word("caliente", "adj", "caliente", "hot (temperature)", ["calienta", "caluroso", "frío"], { note: { en: "For spicy food say 'picante', not 'caliente'." } }),
+    word("frio", "adj", "frío", "cold", ["frito", "fresco", "caliente"], { note: { en: "For the weather: 'Hace frío' (it's cold)." } }),
+    sent("un-vaso-de-agua", "¿Me trae un vaso de agua, por favor?", "Could you bring me a glass of water, please? (formal)", ["¿Me trae una vaso de agua, por favor?", "¿Me trae un vaso de agua, para favor?", "¿Me trae un vasos de agua, por favor?"], { register: "formal", note: { en: "'¿Me trae…?' is the polite way to ask a waiter for something." } }),
   ]),
 };

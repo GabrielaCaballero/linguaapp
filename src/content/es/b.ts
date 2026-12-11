@@ -4,6 +4,7 @@
 // requires, restates the Spanish itself (or a clarified Spanish wording when given as `es`).
 import type { Cefr, Glossed, Item } from "../schema";
 import { build, type Draft } from "../build";
+import { NOTES } from "./notes";
 
 type Turn = { who: "A" | "B"; target: string; spoken?: string; en: string };
 export type EsDraft = Omit<Draft, "gloss" | "turns" | "example"> & {
@@ -23,6 +24,8 @@ export function buildEs(n: number, cefr: Cefr, drafts: EsDraft[]): Item[] {
     cefr,
     drafts.map(({ en, es, turns, example, ...d }) => {
       const out: Draft = { ...d, gloss: { es: es ?? d.target, en } };
+      const extra = NOTES[`es-u${String(n).padStart(2, "0")}-${d.id}`];
+      if (!out.note && extra) out.note = { en: extra };
       if (turns) out.turns = turns.map(({ en: te, ...t }) => ({ ...t, gloss: { es: t.target, en: te } }));
       if (example) out.example = { target: example.target, ...(example.spoken ? { spoken: example.spoken } : {}), gloss: { es: example.target, en: example.en } };
       return out;
@@ -70,4 +73,10 @@ export const dlg = (id: string, turns: ["A" | "B", string, string][], key: numbe
   id, type: "dialogue", target: turns[key][1], en: turns[key][2],
   turns: turns.map(([who, target, en]) => ({ who, target, en })),
   question: { prompt: g(...prompt), options: options.map((o) => g(...o)), answer: 0 }, ...x, tags: tagsOr(x, ["dialogue"]),
+});
+
+/** A sound item: hear the word, pick its spelling. `note` is the English rule (≤2 sentences). */
+export const snd = (id: string, target: string, en: string, distractors: string[], note: string, tag: string, x: Extra = {}): EsDraft => ({
+  id, type: "sound", target, en, distractors, slow: true, note: { en: note },
+  exercises: ["pick-spelling", "listen"], ...x, tags: tagsOr(x, ["sound", tag]),
 });

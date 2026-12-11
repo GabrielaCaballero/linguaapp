@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, noun, word, phrase, sent, pat, tab, lis, dlg } from "./b";
+import { buildEs, noun, word, phrase, sent, pat, tab, lis, dlg, snd } from "./b";
 
 export const unit: Unit = {
   id: "es-u08",
@@ -53,5 +53,14 @@ export const unit: Unit = {
       ["What doesn't the speaker like much?", "¿Qué no le gusta mucho?"], [["Television", "La televisión"], ["Yoga", "El yoga"], ["Reading", "Leer"]]),
     dlg("dlg-invitacion", [["A", "¿Quieres ir al cine esta noche?", "Do you want to go to the movies tonight?"], ["B", "Hoy no puedo, tengo que estudiar. ¿Y mañana?", "I can't today, I have to study. What about tomorrow?"], ["A", "Mañana, perfecto. ¿A las ocho?", "Tomorrow's perfect. At eight?"], ["B", "¡Claro que sí!", "Of course!"]], 1,
       ["When are they going to the movies?", "¿Cuándo van al cine?"], [["Tomorrow at eight", "Mañana a las ocho"], ["Tonight", "Esta noche"], ["On Saturday", "El sábado"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    snd("s-ge", "gente", "people", ["guente", "chente", "yente"], "g before e or i sounds like Spanish j, a breathy h: 'gente', 'girar'.", "g"),
+    snd("s-gue", "guitarra", "guitar", ["gitarra", "güitarra", "guitara"], "In 'gue' and 'gui' the u is silent and the g is hard: 'guitarra', 'guerra'.", "g"),
+    pat("pat-progresivo", "estoy + -ando / -iendo", "what's happening right now", "es-g-progresivo",
+      ["'estar' + gerund says what's happening at this moment: 'Estoy leyendo'. The gerund ends in '-ando' for -ar verbs and '-iendo' for -er and -ir verbs.", "estar + gerundio: -ando, -iendo."],
+      [["hablar", "hablando"], ["comer", "comiendo"], ["leer", "leyendo"]], null,
+      ["'I'm watching a movie' is…", "«I'm watching a movie» es…"], ["Estoy viendo una película.", "Soy viendo una película.", "Estoy veo una película."]),
+    sent("que-estas-haciendo", "¿Qué estás haciendo?", "What are you doing right now? (informal)", ["¿Qué eres haciendo?", "¿Qué estás hacer?", "¿Qué estás hacendo?"], { register: "informal", note: { en: "Only for right now; for habits use the simple present: '¿Qué haces los sábados?'" } }),
+    noun("el-deporte", "el deporte", "m", "los deportes", "sport", ["el puerto", "el deportista", "el reporte"], { note: { en: "'hacer deporte' means to do sport or exercise." } }),
   ]),
 };

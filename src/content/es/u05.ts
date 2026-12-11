@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, g } from "./b";
+import { buildEs, g, noun, sent } from "./b";
 
 export const unit: Unit = {
   id: "es-u05",
@@ -237,5 +237,10 @@ export const unit: Unit = {
       },
       tags: ["dialogue", "family"],
     },
+    // ── More (2026-12-11) ────────────────────────────────────
+    noun("el-tio", "el tío", "m", "los tíos", "the uncle", ["el río", "el tipo", "la tía"], { note: { en: "'mis tíos' can mean my uncles, or my uncle and aunt together." } }),
+    noun("la-tia", "la tía", "f", "las tías", "the aunt", ["la tienda", "el tío", "la vía"]),
+    noun("el-primo", "el primo", "m", "los primos", "the cousin", ["el primero", "el premio", "el príncipe"], { accept: [{ text: "la prima" }], note: { en: "A female cousin is 'la prima'." } }),
+    sent("somos-cinco", "En mi familia somos cinco.", "There are five of us in my family.", ["En mi familia estamos cinco.", "En mi familia son cinco nosotros.", "En mi familia somos cinco son."], { note: { en: "Spanish counts people with 'ser': 'Somos cuatro' (there are four of us)." } }),
   ]),
 };

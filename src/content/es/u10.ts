@@ -1,5 +1,5 @@
 import type { Unit } from "../schema";
-import { buildEs, noun, word, phrase, sent, pat, tab, lis, dlg } from "./b";
+import { buildEs, noun, word, phrase, sent, pat, tab, lis, dlg, snd } from "./b";
 
 export const unit: Unit = {
   id: "es-u10",
@@ -54,5 +54,15 @@ export const unit: Unit = {
       ["What did the speaker do on Sunday?", "¿Qué hizo el domingo?"], [["Stayed home", "Se quedó en casa"], ["Went to a concert", "Fue a un concierto"], ["Went to the beach", "Fue a la playa"]]),
     dlg("dlg-finde", [["A", "¿Qué tal el fin de semana?", "How was your weekend?"], ["B", "Muy bien. Fuimos a la playa con los niños. ¿Y tú?", "Very good. We went to the beach with the kids. And you?"], ["A", "Yo tuve que trabajar el sábado, pero el domingo descansé.", "I had to work on Saturday, but on Sunday I rested."]], 2,
       ["When did A rest?", "¿Cuándo descansó A?"], [["On Sunday", "El domingo"], ["On Saturday", "El sábado"], ["All weekend", "Todo el fin de semana"]]),
+    // ── More (2026-12-11) ────────────────────────────────────
+    snd("s-acento", "habló", "he / she spoke", ["hablo", "háblo", "hablò"], "A written accent marks the stressed syllable and can change the meaning: 'hablo' (I speak), 'habló' (he spoke).", "stress", { pair: ["hablo", "habló"] }),
+    pat("pat-acentos", "hablo / habló · papa / papá", "stress and written accents", "es-g-acentos",
+      ["Words ending in a vowel, n or s are stressed on the second-to-last syllable: 'casa', 'hablan'. Others are stressed on the last: 'hablar', 'ciudad'. A written accent marks every exception: 'café', 'árbol', 'habló'.", "Llanas y agudas; la tilde marca las excepciones."],
+      [["hablo", "habló"], ["papa", "papá"], ["esta", "está"]], [["I speak / he spoke", "presente / pretérito"], ["potato / dad", "comida / familia"], ["this / is", "demostrativo / verbo"]],
+      ["Which word is spelled correctly?", "¿Qué palabra está bien escrita?"], ["café", "cása", "hablár"]),
+    noun("la-fiesta", "la fiesta", "f", "las fiestas", "the party", ["la fiera", "la siesta", "la feria"], { note: { en: "'una fiesta de cumpleaños' is a birthday party." } }),
+    noun("el-cumpleanos", "el cumpleaños", "m", "los cumpleaños", "the birthday", ["el compañero", "los años", "el campeonato"], { note: { en: "Same form in the plural: 'los cumpleaños'." } }),
+    sent("me-quede-en-casa", "El domingo me quedé en casa y vi una película.", "On Sunday I stayed home and watched a movie.", ["El domingo me quedaba en casa y vi una película ayer.", "El domingo me quedé a casa y vi una película.", "El domingo me quedé en casa y vio una película yo."]),
+    phrase("que-tal-el-finde", "¿Qué tal el fin de semana?", "How was your weekend?", ["¿Qué tal la fin de semana?", "¿Cómo tal el fin de semana?", "¿Qué tal en el fin de semana fue?"], { note: { en: "'¿Qué tal…?' asks how something went or how someone is." } }),
   ]),
 };
