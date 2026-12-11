@@ -55,5 +55,10 @@ export const unit: Unit = {
     sent("le-pregunto-si", "La periodista le preguntó si pensaba presentarse a las elecciones.", "The journalist asked him whether he intended to run in the election.", ["La periodista le preguntó sí pensaba presentarse a las elecciones.", "La periodista le preguntó cuándo si pensaba presentarse a las elecciones.", "La periodista le preguntó si piensa presentarse a las elecciones ayer."], { note: { en: "'si' without an accent means whether; 'sí' with an accent means yes." } }),
     sent("explico-que", "El portavoz explicó que no habría cambios.", "The spokesperson explained that there would be no changes.", ["El portavoz explicó que no habrá cambios ayer.", "El portavoz explicó que no hubiera cambios.", "El portavoz explicó no que habría cambios."], { note: { en: "A future seen from the past becomes conditional: 'habrá' → 'habría'." } }),
     phrase("segun-fuentes", "según fuentes oficiales", "according to official sources", ["según fuentes oficial", "según las fuentes oficial", "según de fuentes oficiales"]),
+    // ── Accent & word tips (2026-12-11) ──────────────────────
+    pat("pat-region-sonidos", "[s] · [θ] · [ʃ]", "how the accents sound (regional tips)", "es-g-region-sonidos",
+      ["Spain says 'z', 'ce' and 'ci' like English 'th'; Latin America says [s]. In Buenos Aires 'll' and 'y' sound like 'sh'.", "España: [θ]; Latinoamérica: [s]; Buenos Aires: ll / y como [ʃ]."],
+      [["gracias", "[s] · [θ]"], ["calle", "[ʝ] · [ʃ]"]], [["thanks", "México · España"], ["street", "México · Argentina"]],
+      ["Where does 'calle' sound like 'cashe'?", "¿Dónde suena «calle» como «cashe»?"], ["en Buenos Aires", "en Madrid", "en Ciudad de México"]),
   ]),
 };

@@ -37,7 +37,7 @@ export const unit: Unit = {
     sent("eso-no-te-lo-puedo-decir", "Eso no te lo puedo decir.", "That I can't tell you. (informal)", ["Eso no te puedo lo decir.", "Eso no lo te puedo decir.", "Eso no te lo puedo decirlo."], { register: "informal" }),
     lis("lis-ironia", "—¿Qué tal la reunión? —Genial. Tres horas para decidir que nos volveremos a reunir. Vamos, productivísima.", "“How was the meeting?” “Great. Three hours to decide we'll meet again. I mean, incredibly productive.”",
       ["What does the speaker really think of the meeting?", "¿Qué opina realmente de la reunión?"], [["It was a waste of time", "Fue una pérdida de tiempo"], ["It was very productive", "Fue muy productiva"], ["It was too short", "Fue demasiado corta"]]),
-    dlg("dlg-ironia", [["A", "¿Y lo de tu jefe? ¿Al final te subió el sueldo?", "And the thing with your boss? Did he give you a raise in the end?"], ["B", "Sí, claro. Me subió el sueldo y me regaló un coche.", "Oh sure. He raised my salary and gave me a car."], ["A", "Ya, ya… O sea, que no.", "Yeah, right… So, no."]], 1,
+    dlg("dlg-ironia", [["A", "¿Y lo de tu jefe? ¿Al final te subió el sueldo?", "And the thing with your boss? Did he give you a raise in the end?"], ["B", "Sí, claro. Me subió el sueldo y me regaló un carro.", "Oh sure. He raised my salary and gave me a car."], ["A", "Ya, ya… O sea, que no.", "Yeah, right… So, no."]], 1,
       ["What does B mean?", "¿Qué quiere decir B?"], [["The boss didn't give a raise", "El jefe no le subió el sueldo"], ["B got a car", "B recibió un coche"], ["B got a big raise", "B tuvo una gran subida"]]),
     // ── More (2026-12-11) ────────────────────────────────────
     word("pues", "other", "pues", "well / so (marker)", ["puesto", "pies", "pus"], { note: { en: "Often starts an answer: 'Pues no sé'." } }),
@@ -53,5 +53,16 @@ export const unit: Unit = {
     phrase("no-es-para-tanto", "No es para tanto.", "It's not that big a deal.", ["No es para tan.", "No es tanto para.", "No está para tanto."]),
     phrase("ya-veremos", "Ya veremos.", "We'll see.", ["Ya vemos.", "Ya veremos de.", "Ya veamos."], { note: { en: "Often a polite way of not committing." } }),
     phrase("que-va", "¡Qué va!", "Not at all! (firm denial)", ["¡Que vaya!", "¡Qué van!", "¡Qué voy!"], { note: { en: "Mostly Spain and the Caribbean." } }),
+    // ── Accent & word tips: three voices (2026-12-11) ────────
+    pat("pat-region-coloquial", "¡Órale! · ¡Dale! · ¡Vale!", "everyday slang (regional tips)", "es-g-region-coloquial",
+      ["Slang is the most local part of Spanish: agreeing is '¡Órale!' in Mexico, '¡Dale!' in Argentina and '¡Vale!' in Spain.", "Mismo sentido, otro país."],
+      [["¡Órale!", "¡Dale!", "¡Vale!"], ["la chamba", "el laburo", "el curro"]], [["OK!", "México · Argentina · España"], ["job (slang)", "México · Argentina · España"]],
+      ["An Argentine friend says 'Mañana tengo laburo'. What does she have tomorrow?", "Una amiga argentina dice «Mañana tengo laburo». ¿Qué tiene mañana?"], ["trabajo", "una fiesta", "un examen"]),
+    lis("lis-region-mx", "¿Qué onda? El sábado fuimos a comer tacos con unos cuates y estuvo padrísimo.", "What's up? On Saturday we went for tacos with some friends and it was great.",
+      ["Where did they go?", "¿Adónde fueron?"], [["To eat tacos", "A comer tacos"], ["To the cinema", "Al cine"], ["To a barbecue", "A un asado"]], { accent: "MX", note: { en: "Mexico: 'los cuates' are friends and 'padrísimo' means great." } }),
+    lis("lis-region-ar", "Che, el finde fuimos a un asado con los chicos y la pasamos bárbaro.", "Hey, at the weekend we went to a barbecue with the gang and had a great time.",
+      ["How was the weekend?", "¿Cómo fue el fin de semana?"], [["Great", "Genial"], ["Boring", "Aburrido"], ["Rainy", "Con lluvia"]], { accent: "AR", note: { en: "Argentina: 'che' calls someone's attention, and 'la pasamos bárbaro' means we had a great time." } }),
+    lis("lis-region-es", "Oye, el finde quedamos con unos colegas para tomar unas cañas y lo pasamos genial.", "Hey, at the weekend we met up with some mates for a few beers and had a great time.",
+      ["What did they drink?", "¿Qué tomaron?"], [["Beer", "Cerveza"], ["Coffee", "Café"], ["Juice", "Jugo"]], { accent: "ES", note: { en: "Spain: 'quedar' is to meet up, 'los colegas' are mates and 'una caña' is a small beer." } }),
   ]),
 };

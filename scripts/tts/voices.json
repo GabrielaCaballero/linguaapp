@@ -5,5 +5,9 @@
   "en": "en-US-Chirp3-HD-Aoede",
   "fr": "fr-FR-Chirp3-HD-Aoede",
   "pt": "pt-BR-Chirp3-HD-Aoede",
-  "es": "es-US-Chirp3-HD-Aoede"
+  "es": "es-US-Chirp3-HD-Aoede",
+  "es-MX": "es-US-Chirp3-HD-Charon",
+  "es-AR": "es-US-Chirp3-HD-Puck",
+  "es-ES": "es-ES-Chirp3-HD-Kore",
+  "_regions": "Spanish regional voices for dialogues and listening (content `accent`). Google has no es-MX or es-AR voice: Mexico and Argentina use other es-US (Latin American) speakers, so Argentine pronunciation (sh for ll/y) is not reproduced (decisions.md 2026-12-11)."
 }

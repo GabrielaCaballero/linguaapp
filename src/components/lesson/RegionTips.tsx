@@ -6,11 +6,28 @@ import { per } from "@/lib/content";
 import { getDB } from "@/lib/store";
 
 /** Regions shown as tips: Swiss German forms on the German course, European Portuguese forms on
- *  the (Brazilian) Portuguese one. */
+ *  the (Brazilian) Portuguese one, and Mexican, Argentine and Spain forms on the Spanish one. */
 const TIP_REGIONS: { region: Region; badge: string; tag: string; label: (t: Dict) => string }[] = [
   { region: "CH", badge: "CH", tag: "de-CH", label: (t) => t.inSwitzerland },
   { region: "PT", badge: "PT", tag: "pt-PT", label: (t) => t.inPortugal },
+  { region: "MX", badge: "MX", tag: "es-MX", label: (t) => t.inMexico },
+  { region: "AR", badge: "AR", tag: "es-AR", label: (t) => t.inArgentina },
+  { region: "ES", badge: "ES", tag: "es-ES", label: (t) => t.inSpain },
 ];
+
+/** Where the speaker of a Spanish dialogue or listening text is from (content `accent`). */
+const ACCENT_LABEL: Partial<Record<Region, string>> = { MX: "🇲🇽 Ciudad de México", AR: "🇦🇷 Buenos Aires", ES: "🇪🇸 Madrid" };
+
+/** "🇦🇷 Buenos Aires": shown above a dialogue or listening text recorded with a regional voice. */
+export function AccentLabel({ item, t }: { item: Item; t: Dict }) {
+  const label = item.accent && ACCENT_LABEL[item.accent];
+  if (!label) return null;
+  return (
+    <div className="accent-label muted" title={t.accentFrom}>
+      {label}
+    </div>
+  );
+}
 
 /**
  * "CH · In Switzerland: Grüezi" — the regional forms of a word or phrase (content `variants`).

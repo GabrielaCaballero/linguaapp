@@ -5,6 +5,7 @@
 import type { Cefr, Glossed, Item } from "../schema";
 import { build, type Draft } from "../build";
 import { NOTES } from "./notes";
+import { ACCENTS, VARIANTS } from "./regional";
 
 type Turn = { who: "A" | "B"; target: string; spoken?: string; en: string };
 export type EsDraft = Omit<Draft, "gloss" | "turns" | "example"> & {
@@ -26,6 +27,9 @@ export function buildEs(n: number, cefr: Cefr, drafts: EsDraft[]): Item[] {
       const out: Draft = { ...d, gloss: { es: es ?? d.target, en } };
       const extra = NOTES[`es-u${String(n).padStart(2, "0")}-${d.id}`];
       if (!out.note && extra) out.note = { en: extra };
+      const key = `es-u${String(n).padStart(2, "0")}-${d.id}`;
+      if (!out.accent && ACCENTS[key]) out.accent = ACCENTS[key];
+      if (VARIANTS[key]) out.variants = [...(out.variants ?? []), ...VARIANTS[key]];
       if (turns) out.turns = turns.map(({ en: te, ...t }) => ({ ...t, gloss: { es: t.target, en: te } }));
       if (example) out.example = { target: example.target, ...(example.spoken ? { spoken: example.spoken } : {}), gloss: { es: example.target, en: example.en } };
       return out;

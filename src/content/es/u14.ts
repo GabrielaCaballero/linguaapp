@@ -57,5 +57,11 @@ export const unit: Unit = {
     noun("el-cliente", "el cliente", "m", "los clientes", "the client / the customer", ["el clima", "el cliché", "el diente"], { accept: [{ text: "la cliente" }, { text: "la clienta" }], note: { en: "For a woman, 'la cliente' or 'la clienta'." } }),
     word("ganar", "verb", "ganar", "to earn / to win", ["gastar", "ganador", "gozar"], { note: { en: "'ganar dinero' (to earn money), 'ganar un partido' (to win a match)." } }),
     phrase("estar-sin-trabajo", "estar sin trabajo", "to be out of work", ["ser sin trabajo", "estar con sin trabajo", "estar sin trabajos de"], { accept: [{ text: "estar desempleado" }], note: { en: "In Spain also 'estar en paro'." } }),
+    // ── Accent & word tips (2026-12-11) ──────────────────────
+    pat("pat-region-vos", "tú · usted · ustedes: tips regionales", "tú, vos and vosotros (regional tips)", "es-g-region-vos",
+      ["Argentina uses 'vos' for 'tú' ('vos tenés', 'vos sos'); Spain uses 'vosotros' as the informal plural. Recognise them, but answer with 'tú' and 'ustedes'.", "Reconoce «vos» y «vosotros»; responde con «tú» y «ustedes»."],
+      [["tienes", "tenés"], ["eres", "sos"]], [["you have", "México · Argentina"], ["you are", "México · Argentina"]],
+      ["In Argentina, 'tú eres' is…", "En Argentina, «tú eres» es…"], ["vos sos", "vos eres", "vos es"]),
+    sent("ustedes-de-donde-son", "¿Ustedes de dónde son?", "Where are you all from?", ["¿Ustedes de dónde es?", "¿Ustedes dónde de son?", "¿Ustedes de dónde están?"], { variants: [{ region: "ES", text: "¿Vosotros de dónde sois?", dialect: true }], note: { en: "Latin America uses 'ustedes' for friends too; Spain says 'vosotros'." } }),
   ]),
 };

@@ -5,6 +5,7 @@ import { grammar3 } from "./grammar3";
 import { grammar4 } from "./grammar4";
 import { grammar5 } from "./grammar5";
 import { grammar6 } from "./grammar6";
+import { grammar7 } from "./grammar7";
 
 // Grammar points for Spanish units 1–6 (content v2.1): the rule, how to work it out, the table,
 // examples and the classic mistake for English speakers. Items link to them through `grammar` /
@@ -386,4 +387,4 @@ const core: GrammarPoint[] = [
   },
 ];
 
-export const grammar: GrammarPoint[] = [...core, ...grammar2, ...grammar3, ...grammar4, ...grammar5, ...grammar6];
+export const grammar: GrammarPoint[] = [...core, ...grammar2, ...grammar3, ...grammar4, ...grammar5, ...grammar6, ...grammar7];

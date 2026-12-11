@@ -9,7 +9,7 @@ import type { Dict } from "@/lib/i18n";
 import { gl, grammarPoint, per } from "@/lib/content";
 import { markSeen } from "@/lib/actions";
 import { GrammarCard } from "./Grammar";
-import { RegionTips } from "./RegionTips";
+import { AccentLabel, RegionTips } from "./RegionTips";
 import { WordHints } from "./WordHints";
 import { NoAudio, Prompt, QuestionStem, Speaker, SlowSpeaker, TargetWord, isCognate } from "./Exercises";
 
@@ -42,6 +42,8 @@ export function Learn({ item, base, t, canListen, onLearned, onDone, onNoAudio }
     eyebrow = `${t.learn} · ${t.newText}`;
     body = (
       <>
+        {/* A listening text with audio gets its label from QuestionStem. */}
+        {(item.turns?.length || !canListen) && <AccentLabel item={item} t={t} />}
         {item.turns?.length ? (
           <div className="turns">
             {item.turns.map((x, k) => (

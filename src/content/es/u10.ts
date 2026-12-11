@@ -64,5 +64,15 @@ export const unit: Unit = {
     noun("el-cumpleanos", "el cumpleaños", "m", "los cumpleaños", "the birthday", ["el compañero", "los años", "el campeonato"], { note: { en: "Same form in the plural: 'los cumpleaños'." } }),
     sent("me-quede-en-casa", "El domingo me quedé en casa y vi una película.", "On Sunday I stayed home and watched a movie.", ["El domingo me quedaba en casa y vi una película ayer.", "El domingo me quedé a casa y vi una película.", "El domingo me quedé en casa y vio una película yo."]),
     phrase("que-tal-el-finde", "¿Qué tal el fin de semana?", "How was your weekend?", ["¿Qué tal la fin de semana?", "¿Cómo tal el fin de semana?", "¿Qué tal en el fin de semana fue?"], { note: { en: "'¿Qué tal…?' asks how something went or how someone is." } }),
+    // ── Accent & word tips (2026-12-11) ──────────────────────
+    pat("pat-region-palabras", "el carro · el auto · el coche", "one thing, three words (regional tips)", "es-g-region-palabras",
+      ["The same thing has different names in Mexico, Argentina and Spain. The course teaches the Latin-American form and accepts the others.", "Distintas palabras según el país; se aceptan todas."],
+      [["el carro", "el auto", "el coche"], ["el celular", "el celular", "el móvil"]], [["car", "México · Argentina · España"], ["mobile phone", "México · Argentina · España"]],
+      ["In Spain, a car is…", "En España, un carro es…"], ["el coche", "el camión", "la carroza"]),
+    noun("el-carro", "el carro", "m", "los carros", "the car", ["el barro", "el corro", "la carta"], { variants: [{ region: "AR", text: "el auto" }, { region: "ES", text: "el coche" }] }),
+    noun("la-computadora", "la computadora", "f", "las computadoras", "the computer", ["la contadora", "la cortadora", "la conmutadora"], { variants: [{ region: "ES", text: "el ordenador" }] }),
+    noun("el-celular", "el celular", "m", "los celulares", "the mobile phone", ["el cerebro", "la célula", "el collar"], { variants: [{ region: "ES", text: "el móvil" }] }),
+    noun("el-departamento", "el departamento", "m", "los departamentos", "the apartment / the flat", ["el deporte", "el apartado", "el departamental"], { variants: [{ region: "ES", text: "el piso" }] }),
+    noun("el-autobus", "el autobús", "m", "los autobuses", "the bus", ["el autor", "el abuso", "el autógrafo"], { variants: [{ region: "MX", text: "el camión" }, { region: "AR", text: "el colectivo" }] }),
   ]),
 };
